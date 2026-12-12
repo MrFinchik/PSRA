@@ -3,13 +3,14 @@ import peoplesArmyImg from '../assets/images/subfaction_peoples_army_17970988087
 import sovietContingentImg from '../assets/images/subfaction_soviet_contingent_1797102654597.jpg';
 import navalFleetImg from '../assets/images/subfaction_naval_fleet_1797102652613.jpg';
 import deploymentOpsImg from '../assets/images/deployment_albania_ops_1797102654733.jpg';
+import { OFFICIAL_LINKS } from './constitutionData';
 
 export type RankCategory = 'all' | 'enlisted' | 'nco' | 'warrant' | 'officer' | 'command';
 
 export interface RankInsignia {
   bars: number;
   stars: number;
-  stripe: 'none' | 'thin' | 'double' | 'wreath' | 'cadet';
+  stripe: 'none' | 'thin' | 'double' | 'wreath' | 'cadet' | 'armyGeneral';
 }
 
 export interface FactionRank {
@@ -26,6 +27,25 @@ export interface FactionRank {
   duties: string;
   requirements: string;
   authority: string;
+}
+
+export type NavalRankGroup =
+  | 'all'
+  | 'flag'
+  | 'senior'
+  | 'junior'
+  | 'warrant'
+  | 'enlisted';
+
+export interface NavalRank {
+  id: string;
+  code: string;
+  navalTitle: string;
+  shortTitle: string;
+  armyEquivalent: string;
+  group: Exclude<NavalRankGroup, 'all'>;
+  groupLabel: string;
+  insignia: RankInsignia;
 }
 
 export interface HighCommandCard {
@@ -50,6 +70,9 @@ export interface MilitaryUnitDossier {
   albanianName: string;
   classification: string;
   roleLabel: string;
+  gamePlatform: string;
+  discordUrl: string;
+  discordLabel: string;
   unitKind: 'main' | 'subfaction';
   draftNotice?: string;
   image: string;
@@ -60,6 +83,23 @@ export interface MilitaryUnitDossier {
   subordination: string;
   entryNotes: string;
   headquarters: string;
+}
+
+export type BattalionCategory = 'all' | 'combat' | 'special' | 'training_penal';
+
+export interface BattalionRecord {
+  id: string;
+  code: string;
+  numberLabel: string;
+  name: string;
+  codename?: string;
+  category: Exclude<BattalionCategory, 'all'>;
+  categoryLabel: string;
+  commander?: string;
+  classification: string;
+  summary: string;
+  tasks: string[];
+  subordination: string;
 }
 
 export type DeploymentType = 'battle' | 'deployment' | 'exercise';
@@ -79,21 +119,6 @@ export interface ArmyDeploymentRecord {
   isCustom?: boolean;
 }
 
-export type LoreStatus = 'pending' | 'draft';
-
-export interface LoreFile {
-  id: string;
-  fileNumber: string;
-  year: string;
-  title: string;
-  classification: string;
-  category: string;
-  status: LoreStatus;
-  outlinePrompts: string[];
-  content: string;
-  isCustom?: boolean;
-}
-
 export const HERO_MEDIA = {
   image: heroBunkersImg,
   caption: 'Фотоархив № 01 · Береговые доты сектора Влёра, 1978',
@@ -106,30 +131,21 @@ export const DEPLOYMENT_MEDIA = {
   alt: 'Архивная черно-белая фотография горных укреплений и полевой радиомачты в туманной долине Албании',
 };
 
-export const ABOUT_METADATA = [
-  { label: 'Полное наименование', value: 'Народная Социалистическая Республика Албания' },
-  { label: 'Индекс фонда', value: 'Фонд № 1976 / Тирана' },
-  { label: 'Игровая площадка', value: 'Roblox · Cold War' },
-  { label: 'Основная сила', value: 'Албанская народная армия (АНА)' },
-  { label: 'Саб-фракции', value: 'Советский контингент · ВМФ НСРА' },
-  { label: 'Статус архива', value: 'Макет фракции · Обновляется командованием' },
-];
-
 export const ABOUT_PILLARS = [
   {
     index: '01',
-    title: 'Единоначалие и устав',
-    text: 'Каждый участник фракции действует в строгой вертикали подчинения — от бойца Учебного центра до высших чинов ЦК и Генерального штаба.',
+    title: 'Единоначалие и Конституция',
+    text: 'Жизнь фракции опирается на действующую Конституцию НСРА, четкую вертикаль командования и решения Центрального комитета.',
   },
   {
     index: '02',
-    title: 'Эшелонированная оборона',
-    text: 'Основа боевой мощи НСРА — Албанская народная армия при взаимодействии с Советским контингентом и подразделениями ВМФ.',
+    title: 'Армия, батальоны и флот',
+    text: 'Основная ударная сила — Албанская народная армия и профильные батальоны при взаимодействии с Советским контингентом и ВМФ (Dead Ahead).',
   },
   {
     index: '03',
-    title: 'Архивная дисциплина',
-    text: 'Все прошедшие события в Албании, приказы о развертываниях, должностные карты ЦК и лор фиксируются в едином закрытом реестре.',
+    title: 'Дисциплина и архив операций',
+    text: 'Все прошедшие в Албании фракционные битвы, назначения высших чинов и кадровые реестры фиксируются в едином архиве.',
   },
 ];
 
@@ -151,11 +167,11 @@ export const FACTION_RANKS: FactionRank[] = [
     albanianTitle: 'Qendra Stërvitore',
     category: 'enlisted',
     categoryLabel: 'Учебный и рядовой',
-    branch: 'Учебный батальон АНА',
+    branch: '8-й учебный батальон',
     clearance: 'Уровень I · Вводный',
     insignia: { bars: 0, stars: 0, stripe: 'none' },
-    duties: 'Прохождение базового курса молодого бойца, изучение устава НСРА, строевых команд и дисциплины.',
-    requirements: 'Первичное зачисление во фракцию и прохождение вводной подготовки.',
+    duties: 'Прохождение базового курса молодого бойца, изучение Конституции НСРА, строевых команд и дисциплины.',
+    requirements: 'Первичное зачисление во фракцию и обучение в 8-м учебном батальоне.',
     authority: 'Исполнение приказов инструкторов и участие в учебных занятиях.',
   },
   {
@@ -216,12 +232,27 @@ export const FACTION_RANKS: FactionRank[] = [
     insignia: { bars: 3, stars: 0, stripe: 'thin' },
     duties: 'Руководство тактическим отделением в бою, проведение тренировок и подача рапортов о дисциплине.',
     requirements: 'Подтвержденное руководство отделением на развертываниях и аттестация.',
-    authority: 'Организация учебных сборов и вынесение дисциплинарных замечаний.',
+    authority: 'Организация учебных сборов и контроль дисциплины отделения.',
   },
   {
     id: 'rank-06',
     order: '06',
     code: 'С-06',
+    title: 'Старший сержант',
+    albanianTitle: 'Rreshter i Parë',
+    category: 'nco',
+    categoryLabel: 'Сержанты',
+    branch: 'Старший сержантский состав',
+    clearance: 'Уровень II · Служебный',
+    insignia: { bars: 3, stars: 0, stripe: 'double' },
+    duties: 'Заместитель командира взвода по строевой и полевой подготовке, координация сержантов.',
+    requirements: 'Выслуга в звании сержанта и успешное проведение боевых сборов.',
+    authority: 'Управление несколькими отделениями на поле боя и тренировках.',
+  },
+  {
+    id: 'rank-07',
+    order: '07',
+    code: 'С-07',
     title: 'Старшина',
     albanianTitle: 'Kapter',
     category: 'nco',
@@ -234,9 +265,9 @@ export const FACTION_RANKS: FactionRank[] = [
     authority: 'Координация отделений гарнизона при отсутствии старших офицеров.',
   },
   {
-    id: 'rank-07',
-    order: '07',
-    code: 'П-07',
+    id: 'rank-08',
+    order: '08',
+    code: 'П-08',
     title: 'Прапорщик',
     albanianTitle: 'Nënoficer i Parë',
     category: 'warrant',
@@ -249,9 +280,9 @@ export const FACTION_RANKS: FactionRank[] = [
     authority: 'Руководство учебными группами и специализированными расчетами.',
   },
   {
-    id: 'rank-08',
-    order: '08',
-    code: 'П-08',
+    id: 'rank-09',
+    order: '09',
+    code: 'П-09',
     title: 'Старший прапорщик',
     albanianTitle: 'Nënoficer i Lartë',
     category: 'warrant',
@@ -259,14 +290,14 @@ export const FACTION_RANKS: FactionRank[] = [
     branch: 'Старший инструкторский состав',
     clearance: 'Уровень II · Расширенный',
     insignia: { bars: 0, stars: 3, stripe: 'none' },
-    duties: 'Курирование Учебного центра, помощь командирам рот, контроль дисциплины младшего состава.',
+    duties: 'Курирование 8-го учебного батальона, помощь командирам рот, контроль дисциплины младшего состава.',
     requirements: 'Образцовая служба в корпусе прапорщиков и утверждение офицерским штабом.',
     authority: 'Право приема зачетов у рядового и сержантского состава.',
   },
   {
-    id: 'rank-09',
-    order: '09',
-    code: 'П-09',
+    id: 'rank-10',
+    order: '10',
+    code: 'П-10',
     title: 'Курсант (Офицерское училище)',
     albanianTitle: 'Kursant i Shkollës së Oficerëve',
     category: 'warrant',
@@ -274,14 +305,14 @@ export const FACTION_RANKS: FactionRank[] = [
     branch: 'Офицерское училище НСРА',
     clearance: 'Уровень III · Кандидат в офицеры',
     insignia: { bars: 0, stars: 0, stripe: 'cadet' },
-    duties: 'Прохождение офицерской академии: тактическое планирование, управление взводом и штабная работа.',
+    duties: 'Прохождение офицерского училища: тактическое планирование, управление взводом и штабная работа.',
     requirements: 'Зачисление в офицерское училище после прохождения корпуса прапорщиков.',
     authority: 'Стажировка на командных должностях под контролем действующих офицеров.',
   },
   {
-    id: 'rank-10',
-    order: '10',
-    code: 'О-10',
+    id: 'rank-11',
+    order: '11',
+    code: 'О-11',
     title: 'Младший лейтенант',
     albanianTitle: 'Nëntoger',
     category: 'officer',
@@ -294,9 +325,9 @@ export const FACTION_RANKS: FactionRank[] = [
     authority: 'Доступ к закрытым сводкам и утверждение составов боевых групп.',
   },
   {
-    id: 'rank-11',
-    order: '11',
-    code: 'О-11',
+    id: 'rank-12',
+    order: '12',
+    code: 'О-12',
     title: 'Лейтенант',
     albanianTitle: 'Toger',
     category: 'officer',
@@ -309,9 +340,9 @@ export const FACTION_RANKS: FactionRank[] = [
     authority: 'Назначение нарядов и подача представлений на повышение бойцов.',
   },
   {
-    id: 'rank-12',
-    order: '12',
-    code: 'О-12',
+    id: 'rank-13',
+    order: '13',
+    code: 'О-13',
     title: 'Старший лейтенант',
     albanianTitle: 'Toger i Parë',
     category: 'officer',
@@ -324,9 +355,9 @@ export const FACTION_RANKS: FactionRank[] = [
     authority: 'Управление сводными подразделениями на оперативном участке.',
   },
   {
-    id: 'rank-13',
-    order: '13',
-    code: 'О-13',
+    id: 'rank-14',
+    order: '14',
+    code: 'О-14',
     title: 'Капитан',
     albanianTitle: 'Kapiten',
     category: 'officer',
@@ -339,9 +370,9 @@ export const FACTION_RANKS: FactionRank[] = [
     authority: 'Полное тактическое управление ротой и оформление наградных листов.',
   },
   {
-    id: 'rank-14',
-    order: '14',
-    code: 'О-14',
+    id: 'rank-15',
+    order: '15',
+    code: 'О-15',
     title: 'Майор',
     albanianTitle: 'Major',
     category: 'officer',
@@ -351,12 +382,12 @@ export const FACTION_RANKS: FactionRank[] = [
     insignia: { bars: 0, stars: 1, stripe: 'double' },
     duties: 'Командование батальоном, разработка планов обороны и контроль работы младших офицеров.',
     requirements: 'Выдающиеся заслуги перед фракцией и утверждение штабом.',
-    authority: 'Право внесения предложений в регламенты и руководство операциями.',
+    authority: 'Руководство батальонными операциями и кадровые рекомендации.',
   },
   {
-    id: 'rank-15',
-    order: '15',
-    code: 'О-15',
+    id: 'rank-16',
+    order: '16',
+    code: 'О-16',
     title: 'Подполковник',
     albanianTitle: 'Nënkolonel',
     category: 'officer',
@@ -364,19 +395,19 @@ export const FACTION_RANKS: FactionRank[] = [
     branch: 'Старший офицерский состав',
     clearance: 'Уровень IV · Сов. секретно',
     insignia: { bars: 0, stars: 2, stripe: 'double' },
-    duties: 'Заместитель командира полка или саб-фракции, координация взаимодействия АНА, ВМФ и контингента.',
-    requirements: 'Длительное командование батальоном и одобрение Генерального штаба.',
+    duties: 'Заместитель командира полка или саб-фракции, координация взаимодействия АНА, батальонов и контингента.',
+    requirements: 'Длительное командование батальоном и одобрение командования.',
     authority: 'Кадровая аттестация офицеров и руководство крупными развертываниями.',
   },
   {
-    id: 'rank-16',
-    order: '16',
-    code: 'О-16',
+    id: 'rank-17',
+    order: '17',
+    code: 'О-17',
     title: 'Полковник',
     albanianTitle: 'Kolonel',
     category: 'officer',
     categoryLabel: 'Офицеры',
-    branch: 'Старший офицерский состав · Генштаб',
+    branch: 'Старший офицерский состав',
     clearance: 'Уровень IV · Сов. секретно',
     insignia: { bars: 0, stars: 3, stripe: 'double' },
     duties: 'Командование полком или крупным ведомственным направлением, согласование стратегических планов.',
@@ -384,9 +415,9 @@ export const FACTION_RANKS: FactionRank[] = [
     authority: 'Издание ведомственных приказов и кадровые назначения офицеров.',
   },
   {
-    id: 'rank-17',
-    order: '17',
-    code: 'Г-17',
+    id: 'rank-18',
+    order: '18',
+    code: 'Г-18',
     title: 'Генерал-майор',
     albanianTitle: 'Gjeneralmajor',
     category: 'command',
@@ -399,9 +430,9 @@ export const FACTION_RANKS: FactionRank[] = [
     authority: 'Командование на уровне оперативного направления и штабные директивы.',
   },
   {
-    id: 'rank-18',
-    order: '18',
-    code: 'Г-18',
+    id: 'rank-19',
+    order: '19',
+    code: 'Г-19',
     title: 'Генерал-лейтенант',
     albanianTitle: 'Gjenerallejtënant',
     category: 'command',
@@ -414,9 +445,9 @@ export const FACTION_RANKS: FactionRank[] = [
     authority: 'Стратегическое управление соединениями и утверждение боевых приказов.',
   },
   {
-    id: 'rank-19',
-    order: '19',
-    code: 'Г-19',
+    id: 'rank-20',
+    order: '20',
+    code: 'Г-20',
     title: 'Генерал-полковник',
     albanianTitle: 'Gjeneralkolonel',
     category: 'command',
@@ -424,84 +455,287 @@ export const FACTION_RANKS: FactionRank[] = [
     branch: 'Высшее командование вооруженных сил',
     clearance: 'Уровень V · Особая папка',
     insignia: { bars: 0, stars: 3, stripe: 'wreath' },
-    duties: 'Высшее воинское звание вооруженных сил НСРА: общее командование армией и утверждение доктрины.',
-    requirements: 'Присваивается исключительно высшему военному руководству фракции.',
-    authority: 'Высшая военная власть в пределах вооруженных сил и саб-фракций НСРА.',
+    duties: 'Стратегическое руководство вооруженными силами НСРА, проведение ключевых кампаний.',
+    requirements: 'Присваивается высшему военному руководству фракции.',
+    authority: 'Высшие командные полномочия в вооруженных силах НСРА.',
+  },
+  {
+    id: 'rank-21',
+    order: '21',
+    code: 'Г-21',
+    title: 'Генерал Армии',
+    albanianTitle: 'Gjeneral i Armatës',
+    category: 'command',
+    categoryLabel: 'Генералитет',
+    branch: 'Верховное командование НСРА',
+    clearance: 'Уровень V · Особая папка',
+    insignia: { bars: 0, stars: 4, stripe: 'armyGeneral' },
+    duties: 'Высшее воинское звание вооруженных сил НСРА: верховное руководство армией, саб-фракциями и военной доктриной.',
+    requirements: 'Исключительное звание высшего военного руководства республики.',
+    authority: 'Абсолютное военное командование в рамках Конституции и решений ЦК НСРА.',
+  },
+];
+
+export const NAVAL_GROUP_LABELS: Record<NavalRankGroup, string> = {
+  all: 'Все звания ВМФ',
+  flag: 'Высший офицерский',
+  senior: 'Старший офицерский',
+  junior: 'Младший офицерский',
+  warrant: 'Мичманский и старшинский',
+  enlisted: 'Рядовой состав',
+};
+
+export const NAVAL_RANKS: NavalRank[] = [
+  {
+    id: 'vmf-01',
+    code: 'Ф-01',
+    navalTitle: 'Адмирал флота',
+    shortTitle: 'адм. флота',
+    armyEquivalent: 'Генерал-полковник',
+    group: 'flag',
+    groupLabel: 'Высший офицерский состав',
+    insignia: { bars: 0, stars: 3, stripe: 'wreath' },
+  },
+  {
+    id: 'vmf-02',
+    code: 'Ф-02',
+    navalTitle: 'Адмирал',
+    shortTitle: 'адм.',
+    armyEquivalent: 'Генерал-лейтенант',
+    group: 'flag',
+    groupLabel: 'Высший офицерский состав',
+    insignia: { bars: 0, stars: 2, stripe: 'wreath' },
+  },
+  {
+    id: 'vmf-03',
+    code: 'Ф-03',
+    navalTitle: 'Вице-адмирал',
+    shortTitle: 'вице-адм.',
+    armyEquivalent: 'Генерал-майор',
+    group: 'flag',
+    groupLabel: 'Высший офицерский состав',
+    insignia: { bars: 0, stars: 1, stripe: 'wreath' },
+  },
+  {
+    id: 'vmf-04',
+    code: 'Ф-04',
+    navalTitle: 'Капитан 1-го ранга',
+    shortTitle: 'капитан 1 р.',
+    armyEquivalent: 'Полковник',
+    group: 'senior',
+    groupLabel: 'Старший офицерский состав',
+    insignia: { bars: 0, stars: 3, stripe: 'double' },
+  },
+  {
+    id: 'vmf-05',
+    code: 'Ф-05',
+    navalTitle: 'Капитан 2-го ранга',
+    shortTitle: 'капитан 2 р.',
+    armyEquivalent: 'Подполковник',
+    group: 'senior',
+    groupLabel: 'Старший офицерский состав',
+    insignia: { bars: 0, stars: 2, stripe: 'double' },
+  },
+  {
+    id: 'vmf-06',
+    code: 'Ф-06',
+    navalTitle: 'Капитан 3-го ранга',
+    shortTitle: 'капитан 3 р.',
+    armyEquivalent: 'Майор',
+    group: 'senior',
+    groupLabel: 'Старший офицерский состав',
+    insignia: { bars: 0, stars: 1, stripe: 'double' },
+  },
+  {
+    id: 'vmf-07',
+    code: 'Ф-07',
+    navalTitle: 'Капитан-лейтенант',
+    shortTitle: 'кап.-лейтенант',
+    armyEquivalent: 'Старший лейтенант',
+    group: 'junior',
+    groupLabel: 'Младший офицерский состав',
+    insignia: { bars: 0, stars: 3, stripe: 'thin' },
+  },
+  {
+    id: 'vmf-08',
+    code: 'Ф-08',
+    navalTitle: 'Старший лейтенант',
+    shortTitle: 'ст. лейтенант',
+    armyEquivalent: 'Лейтенант',
+    group: 'junior',
+    groupLabel: 'Младший офицерский состав',
+    insignia: { bars: 0, stars: 2, stripe: 'thin' },
+  },
+  {
+    id: 'vmf-09',
+    code: 'Ф-09',
+    navalTitle: 'Лейтенант',
+    shortTitle: 'лейтенант',
+    armyEquivalent: 'Младший лейтенант',
+    group: 'junior',
+    groupLabel: 'Младший офицерский состав',
+    insignia: { bars: 0, stars: 1, stripe: 'thin' },
+  },
+  {
+    id: 'vmf-10',
+    code: 'Ф-10',
+    navalTitle: 'Старший мичман',
+    shortTitle: 'ст. мичман',
+    armyEquivalent: 'Старший прапорщик',
+    group: 'warrant',
+    groupLabel: 'Мичманский и старшинский состав',
+    insignia: { bars: 0, stars: 3, stripe: 'none' },
+  },
+  {
+    id: 'vmf-11',
+    code: 'Ф-11',
+    navalTitle: 'Мичман',
+    shortTitle: 'мичман',
+    armyEquivalent: 'Прапорщик',
+    group: 'warrant',
+    groupLabel: 'Мичманский и старшинский состав',
+    insignia: { bars: 0, stars: 2, stripe: 'none' },
+  },
+  {
+    id: 'vmf-12',
+    code: 'Ф-12',
+    navalTitle: 'Главный корабельный старшина',
+    shortTitle: 'гл. кор. старшина',
+    armyEquivalent: 'Старшина',
+    group: 'warrant',
+    groupLabel: 'Мичманский и старшинский состав',
+    insignia: { bars: 4, stars: 0, stripe: 'thin' },
+  },
+  {
+    id: 'vmf-13',
+    code: 'Ф-13',
+    navalTitle: 'Главный старшина',
+    shortTitle: 'гл. старшина',
+    armyEquivalent: 'Старший сержант',
+    group: 'warrant',
+    groupLabel: 'Мичманский и старшинский состав',
+    insignia: { bars: 3, stars: 0, stripe: 'double' },
+  },
+  {
+    id: 'vmf-14',
+    code: 'Ф-14',
+    navalTitle: 'Старшина 1-й статьи',
+    shortTitle: 'старшина 1 ст.',
+    armyEquivalent: 'Сержант',
+    group: 'warrant',
+    groupLabel: 'Мичманский и старшинский состав',
+    insignia: { bars: 3, stars: 0, stripe: 'thin' },
+  },
+  {
+    id: 'vmf-15',
+    code: 'Ф-15',
+    navalTitle: 'Старшина 2-й статьи',
+    shortTitle: 'старшина 2 ст.',
+    armyEquivalent: 'Младший сержант',
+    group: 'warrant',
+    groupLabel: 'Мичманский и старшинский состав',
+    insignia: { bars: 2, stars: 0, stripe: 'thin' },
+  },
+  {
+    id: 'vmf-16',
+    code: 'Ф-16',
+    navalTitle: 'Старший матрос',
+    shortTitle: 'ст. матрос',
+    armyEquivalent: 'Ефрейтор',
+    group: 'enlisted',
+    groupLabel: 'Рядовой состав',
+    insignia: { bars: 2, stars: 0, stripe: 'none' },
+  },
+  {
+    id: 'vmf-17',
+    code: 'Ф-17',
+    navalTitle: 'Матрос',
+    shortTitle: 'матрос',
+    armyEquivalent: 'Рядовой',
+    group: 'enlisted',
+    groupLabel: 'Рядовой состав',
+    insignia: { bars: 1, stars: 0, stripe: 'none' },
   },
 ];
 
 export const INITIAL_HIGH_COMMAND_CARDS: HighCommandCard[] = [
   {
-    id: 'hc-01',
-    cardNumber: 'Карта № ЦК-01',
-    office: 'Первый секретарь ЦК / Глава фракции',
-    department: 'Центральный комитет НСРА',
-    holderName: '',
-    rankTitle: 'Назначается позже',
-    status: 'vacant',
+    id: 'hc-pm',
+    cardNumber: 'Карта № 01',
+    office: 'Премьер-министр',
+    department: 'Совет министров НСРА',
+    holderName: 'Мавик | Tarasiysm',
+    rankTitle: 'Высшее руководство',
+    status: 'assigned',
     clearance: 'Особая папка',
-    responsibilities: 'Общее политическое и стратегическое руководство фракцией, утверждение устава и внешней линии.',
-    notes: 'Карточка подготовлена для внесения данных высшего чина.',
+    responsibilities:
+      'Глава исполнительной власти НСРА: координация работы всех министерств, контроль исполнения решений ЦК, внутренняя организация и развитие инфраструктуры фракции.',
+    notes: 'Действующий Премьер-министр НСРА.',
   },
   {
-    id: 'hc-02',
-    cardNumber: 'Карта № ЦК-02',
-    office: 'Министр народной обороны',
+    id: 'hc-mod',
+    cardNumber: 'Карта № 02',
+    office: 'Министр обороны',
     department: 'Министерство обороны НСРА',
     holderName: '',
     rankTitle: 'Назначается позже',
     status: 'vacant',
     clearance: 'Особая папка',
-    responsibilities: 'Руководство вооруженными силами, утверждение планов развертываний и кадровой политики.',
-    notes: 'Зарезервировано под заполнение личного дела.',
+    responsibilities:
+      'Руководство вооруженными силами НСРА (АНА, батальоны и ВМФ), планирование боевых развертываний, контроль боеготовности и офицерских кадров.',
+    notes: 'Карточка подготовлена под заполнение.',
   },
   {
-    id: 'hc-03',
-    cardNumber: 'Карта № ЦК-03',
-    office: 'Начальник Генерального штаба',
-    department: 'Генеральный штаб АНА',
+    id: 'hc-mvd',
+    cardNumber: 'Карта № 03',
+    office: 'Министр внутренних дел',
+    department: 'Министерство внутренних дел (МВД НСРА)',
     holderName: '',
     rankTitle: 'Назначается позже',
     status: 'vacant',
     clearance: 'Особая папка',
-    responsibilities: 'Оперативное планирование битв, координация АНА, Советского контингента и ВМФ.',
-    notes: 'Зарезервировано под заполнение личного дела.',
+    responsibilities:
+      'Обеспечение правопорядка, соблюдения Конституции, контроль исправительных учреждений (3-й дисбат) и руководство 7-м специальным отрядом МВД «Гирокастра».',
+    notes: 'Карточка подготовлена под заполнение.',
   },
   {
-    id: 'hc-04',
-    cardNumber: 'Карта № ЦК-04',
-    office: 'Член Центрального комитета',
-    department: 'Политический совет ЦК',
+    id: 'hc-mid',
+    cardNumber: 'Карта № 04',
+    office: 'Министр иностранных дел',
+    department: 'Министерство иностранных дел (МИД НСРА)',
     holderName: '',
     rankTitle: 'Назначается позже',
     status: 'vacant',
     clearance: 'Совершенно секретно',
-    responsibilities: 'Участие в принятии высших решений фракции, контроль устава, дипломатии и архивов.',
-    notes: 'Можно дублировать карточки кнопкой «Добавить должность» для каждого члена ЦК.',
+    responsibilities:
+      'Ведение внешней политики республики, дипломатические переговоры с союзными и сторонними фракциями, оформление официальных соглашений и нот.',
+    notes: 'Карточка подготовлена под заполнение.',
   },
   {
-    id: 'hc-05',
-    cardNumber: 'Карта № ЦК-05',
+    id: 'hc-sk',
+    cardNumber: 'Карта № 05',
     office: 'Командующий Советским контингентом',
     department: 'Саб-фракция · Советский контингент',
     holderName: '',
     rankTitle: 'Назначается позже',
     status: 'vacant',
     clearance: 'Совершенно секретно',
-    responsibilities: 'Руководство личным составом Советского контингента и его взаимодействие с Генштабом НСРА.',
-    notes: 'Зарезервировано под заполнение личного дела.',
+    responsibilities:
+      'Руководство личным составом Советского контингента и координация совместных операций с Министерством обороны НСРА.',
+    notes: 'Карточка подготовлена под заполнение.',
   },
   {
-    id: 'hc-06',
-    cardNumber: 'Карта № ЦК-06',
+    id: 'hc-vmf',
+    cardNumber: 'Карта № 06',
     office: 'Командующий ВМФ НСРА',
-    department: 'Саб-фракция · Военно-морской флот',
+    department: 'Саб-фракция · Военно-морской флот (Dead Ahead)',
     holderName: '',
     rankTitle: 'Назначается позже',
     status: 'vacant',
     clearance: 'Совершенно секретно',
-    responsibilities: 'Командование военно-морскими силами, береговой обороной и морскими развертываниями.',
-    notes: 'Зарезервировано под заполнение личного дела.',
+    responsibilities:
+      'Командование Военно-морским флотом НСРА, проведение флотских развертываний в Dead Ahead и подготовка старшинского и офицерского состава флота.',
+    notes: 'Карточка подготовлена под заполнение.',
   },
 ];
 
@@ -513,20 +747,23 @@ export const MAIN_ARMY_UNIT: MilitaryUnitDossier = {
   albanianName: 'Ushtria Popullore Shqiptare',
   classification: 'Основной состав',
   roleLabel: 'Основная боевая единица фракции',
+  gamePlatform: 'Roblox · Cold War',
+  discordUrl: OFFICIAL_LINKS.nsraDiscord,
+  discordLabel: 'Discord-сервер НСРА',
   unitKind: 'main',
   image: peoplesArmyImg,
   imageCaption: 'Снимок № 14 · Горная застава и боевой пост Албанской народной армии, 1979',
   summary:
-    'АНА не является саб-фракцией — это фундамент и главная регулярная боевая единица НСРА, объединяющая пехоту, гарнизоны и полевые части на всех развертываниях.',
+    'АНА не является саб-фракцией — это фундамент и главная регулярная боевая единица НСРА в Cold War, объединяющая линейные части, батальоны и гарнизоны.',
   description:
-    'Албанская народная армия составляет основную ударную и оборонительную силу Народной Социалистической Республики Албания. Через Учебный центр и линейные части АНА проходят все бойцы фракции: именно армия удерживает ключевые рубежи, проводит общевойсковые операции и составляет костяк всех фракционных сражений в Албании.',
+    'Албанская народная армия составляет основную ударную и оборонительную силу Народной Социалистической Республики Албания. Через 8-й учебный батальон и линейные подразделения АНА проходят все бойцы фракции: именно армия удерживает ключевые рубежи, проводит общевойсковые операции и составляет костяк всех фракционных сражений в Албании.',
   tasks: [
-    'Обеспечение базовой подготовки новобранцев в Учебном центре и строевой выучки.',
+    'Базовая подготовка новобранцев и поддержание строевой выучки по Конституции НСРА.',
     'Удержание стратегических высот, пограничных застав и укрепрайонов в Албании.',
-    'Проведение основных полевых операций и фракционных битв совместно с приданными саб-фракциями.',
+    'Проведение основных полевых операций и фракционных битв в Cold War.',
   ],
-  subordination: 'Министерство народной обороны · Генеральный штаб НСРА',
-  entryNotes: 'Основной состав фракции — зачисление происходит сразу при вступлении в НСРА.',
+  subordination: 'Министерство обороны НСРА · Высшее командование',
+  entryNotes: 'Основной состав фракции — зачисление происходит сразу при вступлении на сервер НСРА.',
   headquarters: 'Тирана · Центральный гарнизон АНА',
 };
 
@@ -539,21 +776,24 @@ export const SUBFACTIONS: MilitaryUnitDossier[] = [
     albanianName: 'Kontingjenti Sovjetik',
     classification: 'Секретно',
     roleLabel: 'Саб-фракция',
+    gamePlatform: 'Roblox · Cold War',
+    discordUrl: OFFICIAL_LINKS.sovietDiscord,
+    discordLabel: 'Discord Советского Контингента',
     unitKind: 'subfaction',
     draftNotice: 'Детальное описание саб-фракции будет дополнено командованием позже.',
     image: sovietContingentImg,
     imageCaption: 'Снимок № 21 · Колонна бронетехники на горном перевале в зоне развертывания',
     summary:
-      'Отдельная саб-фракция в структуре НСРА, действующая во взаимодействии с Албанской народной армией. Подробный устав и задачи готовятся к публикации.',
+      'Отдельная саб-фракция в структуре НСРА, действующая в Cold War во взаимодействии с Албанской народной армией. Подробный устав готовится к публикации.',
     description:
       'Советский контингент — специализированная саб-фракция в составе НСРА. Данная карточка подготовлена в рамках макета архива: детальная структура, требования отбора, снаряжение и боевые протоколы подразделения будут дополнены и уточнены командованием на следующем этапе наполнения сайта.',
     tasks: [
-      'Усиление ключевых направлений и поддержка частей АНА во время развертываний.',
+      'Усиление ключевых направлений и поддержка частей АНА во время развертываний в Cold War.',
       'Выполнение специализированных боевых и оперативных задач по приказу командования.',
       'Подробный перечень задач и регламент саб-фракции находится на стадии уточнения.',
     ],
-    subordination: 'Командование Советского контингента · Генеральный штаб НСРА',
-    entryNotes: 'Порядок отбора и критерии перевода будут прописаны командованием дополнительно.',
+    subordination: 'Командование Советского контингента · Министерство обороны НСРА',
+    entryNotes: 'Переход на официальный Discord-сервер Советского Контингента по ссылке ниже.',
     headquarters: 'Сектор уточняется · Полевое управление контингента',
   },
   {
@@ -563,23 +803,127 @@ export const SUBFACTIONS: MilitaryUnitDossier[] = [
     name: 'Военно-морской флот (ВМФ)',
     albanianName: 'Flota Luftarake Detare',
     classification: 'Секретно',
-    roleLabel: 'Саб-фракция',
+    roleLabel: 'Саб-фракция · Dead Ahead',
+    gamePlatform: 'Roblox · Dead Ahead (не Cold War)',
+    discordUrl: OFFICIAL_LINKS.vmfDiscord,
+    discordLabel: 'Discord-сервер ВМФ',
     unitKind: 'subfaction',
-    draftNotice: 'Детальное описание саб-фракции будет дополнено командованием позже.',
+    draftNotice: 'События ВМФ проходят в игре Dead Ahead (не в Cold War). Детальное описание дополнится позже.',
     image: navalFleetImg,
-    imageCaption: 'Снимок № 28 · База ВМФ и скальное укрытие кораблей на Адриатическом побережье',
+    imageCaption: 'Снимок № 28 · База ВМФ и скальное укрытие кораблей на побережье',
     summary:
-      'Морская саб-фракция НСРА, отвечающая за прибрежную зону, акваторию и флотские операции. Детальное описание и регламент находятся на этапе наполнения.',
+      'Морская саб-фракция НСРА. В отличие от сухопутных сил, боевые события и развертывания ВМФ проходят в Roblox-игре Dead Ahead, а не в Cold War.',
     description:
-      'Военно-морской флот (ВМФ) — вторая официальная саб-фракция НСРА, действующая на морских и прибрежных рубежах республики. На текущем этапе макета заведена базовая архивная карточка; подробное описание флотских подразделений, кораблей, береговой охраны и правил вступления будет добавлено позже.',
+      'Военно-морской флот (ВМФ АНА) — официальная морская саб-фракция НСРА с собственной вертикалью флотских званий (см. вкладку «Звания Флота» в разделе 02). Все флотские сражения, патрули и ивенты ВМФ проводятся на базе Roblox-игры Dead Ahead. Подробный устав соединений и экипажей будет дополнен позже.',
     tasks: [
-      'Охрана морских подступов, прибрежных баз и акватории республики.',
-      'Проведение морских патрулей, десантной поддержки и взаимодействия с береговыми постами АНА.',
-      'Детальный устав и состав флотских соединений находятся на стадии дополнения.',
+      'Проведение морских сражений, флотских развертываний и учений в игре Dead Ahead.',
+      'Подготовка матросского, старшинского, мичманского и офицерского состава ВМФ.',
+      'Детальный устав и состав корабельных дивизионов находятся на стадии дополнения.',
     ],
-    subordination: 'Командование ВМФ · Министерство народной обороны НСРА',
-    entryNotes: 'Порядок перевода и морской подготовки будет опубликован командованием позже.',
-    headquarters: 'Влёра · База Паша-Лиман (уточняется)',
+    subordination: 'Командование ВМФ · Министерство обороны НСРА',
+    entryNotes: 'Вступление через официальный Discord-сервер ВМФ НСРА.',
+    headquarters: 'Влёра · Морская база (Dead Ahead)',
+  },
+];
+
+export const BATTALION_CATEGORY_LABELS: Record<BattalionCategory, string> = {
+  all: 'Все части (5)',
+  combat: 'Боевые батальоны',
+  special: 'Спецотряд МВД',
+  training_penal: 'Учебные и исправительные',
+};
+
+export const BATTALIONS: BattalionRecord[] = [
+  {
+    id: 'bat-1-mp',
+    code: 'БАТ-01',
+    numberLabel: '1-й батальон',
+    name: '1-й батальон морской пехоты',
+    codename: '«Luanët e Detit»',
+    category: 'combat',
+    categoryLabel: 'Боевой батальон',
+    classification: 'Боевая часть',
+    summary:
+      'Штурмовой батальон морской пехоты («Морские львы»), специализирующийся на захвате прибрежных плацдармов, прорыве обороны и быстрых фланговых ударах.',
+    tasks: [
+      'Штурм укрепленных позиций и высадка на ключевые точки карты.',
+      'Работа на передовой линии во время крупных фракционных битв.',
+      'Охрана прибрежных укрепрайонов и поддержка флотских направлений.',
+    ],
+    subordination: 'Албанская народная армия · Министерство обороны НСРА',
+  },
+  {
+    id: 'bat-6-toga',
+    code: 'БАТ-06',
+    numberLabel: '6-й батальон',
+    name: '6-й батальон Национальной гвардии',
+    codename: '«Тога»',
+    category: 'combat',
+    categoryLabel: 'Боевой батальон',
+    classification: 'Нацгвардия',
+    summary:
+      'Гвардейский батальон повышенной боевой готовности: оборона ключевых рубежей республики, охрана командных пунктов и оперативный резерв на критических участках.',
+    tasks: [
+      'Обеспечение стойкой обороны стратегических объектов и штабов.',
+      'Быстрое усиление проседающих флангов во время развертываний.',
+      'Почетная и гарнизонная служба на главных мероприятиях НСРА.',
+    ],
+    subordination: 'Национальная гвардия · Министерство обороны НСРА',
+  },
+  {
+    id: 'bat-7-mvd',
+    code: 'МВД-07',
+    numberLabel: '7-й спецотряд',
+    name: '7-й специальный отряд МВД',
+    codename: '«Гирокастра»',
+    category: 'special',
+    categoryLabel: 'Специальный отряд МВД',
+    commander: 'МВД «Фосфор»',
+    classification: 'Особое назначение',
+    summary:
+      'Специальное силовое подразделение Министерства внутренних дел, выполняющее задачи повышенной сложности, внутреннюю безопасность и спецоперации по прямому приказу МВД.',
+    tasks: [
+      'Проведение специальных операций, зачисток и антидиверсионных рейдов.',
+      'Охрана высшего руководства, членов ЦК и секретных объектов.',
+      'Контроль внутренней безопасности и пресечение угроз внутри контура фракции.',
+    ],
+    subordination: 'Министерство внутренних дел (МВД НСРА)',
+  },
+  {
+    id: 'bat-8-training',
+    code: 'УЧБ-08',
+    numberLabel: '8-й батальон',
+    name: '8-й учебный батальон',
+    codename: 'Подготовка «зеленых» бойцов',
+    category: 'training_penal',
+    categoryLabel: 'Учебное учреждение',
+    classification: 'Учебная часть',
+    summary:
+      'Базовый учебный батальон для новобранцев («зеленых» бойцов): адаптация во фракции, изучение Конституции НСРА, строевая и тактическая подготовка перед распределением.',
+    tasks: [
+      'Проведение вводных инструктажей, строевых смотров и учебных боев.',
+      'Обучение основам командного взаимодействия, радиообмена и выбора классов.',
+      'Аттестация новобранцев и выпуск в регулярные боевые подразделения АНА.',
+    ],
+    subordination: 'Учебное управление · Министерство обороны НСРА',
+  },
+  {
+    id: 'bat-3-disbat',
+    code: 'ДБ-03',
+    numberLabel: '3-й дисбат',
+    name: '3-й дисциплинарный батальон',
+    codename: 'Исправительное учреждение',
+    category: 'training_penal',
+    categoryLabel: 'Исправительное учреждение',
+    classification: 'Дисциплинарный режим',
+    summary:
+      'Исправительное подразделение для провинившихся военнослужащих. Согласно статье 7.1.5 Конституции НСРА, три дисциплинарных выговора ведут к переводу в 3-й дисбат до прохождения дисциплинарной тренировки.',
+    tasks: [
+      'Перевоспитание и восстановление строевой дисциплины нарушителей устава.',
+      'Проведение обязательных дисциплинарных тренировок и отработки взысканий.',
+      'Возвращение исправившихся бойцов в основной строй по решению командования.',
+    ],
+    subordination: 'Министерство внутренних дел · Дисциплинарная комендатура',
   },
 ];
 
@@ -611,7 +955,7 @@ export const INITIAL_DEPLOYMENTS: ArmyDeploymentRecord[] = [
     title: 'Сводка № 02 — Плановое развертывание и удержание рубежей (Шаблон)',
     type: 'deployment',
     location: 'Албания · Горный сектор / Побережье',
-    units: ['АНА', 'ВМФ'],
+    units: ['АНА', '1-й БМП «Luanët e Detit»', '6-й бат «Тога»'],
     outcome: 'Ожидает заполнения',
     status: 'template',
     summary:
@@ -622,91 +966,14 @@ export const INITIAL_DEPLOYMENTS: ArmyDeploymentRecord[] = [
     id: 'dep-03',
     code: 'ОП-003',
     date: 'Дата уточняется',
-    title: 'Сводка № 03 — Совместные учения и боевые маневры (Шаблон)',
+    title: 'Сводка № 03 — Морская операция ВМФ в Dead Ahead (Шаблон)',
     type: 'exercise',
-    location: 'Албания · Полигон / Гарнизон',
-    units: ['АНА', 'Советский контингент', 'ВМФ'],
+    location: 'Dead Ahead · Морской сектор',
+    units: ['ВМФ'],
     outcome: 'Ожидает заполнения',
     status: 'template',
     summary:
-      'Заготовка для фиксации крупных учений, проверок боеготовности и тренировочных сборов фракции.',
+      'Заготовка для фиксации флотских сражений и морских развертываний ВМФ НСРА в игре Dead Ahead.',
     report: '',
-  },
-];
-
-export const INITIAL_LORE_FILES: LoreFile[] = [
-  {
-    id: 'lore-01',
-    fileNumber: 'Дело № 01-76',
-    year: '1976',
-    title: 'Провозглашение НСРА и политический курс республики',
-    classification: 'Секретно',
-    category: 'Основание и политика',
-    status: 'pending',
-    outlinePrompts: [
-      'Конституция и исторический контекст становления НСРА в сеттинге Cold War.',
-      'Внутренняя структура власти и роль Центрального комитета.',
-      'Ключевые предпосылки формирования фракции.',
-    ],
-    content: '',
-  },
-  {
-    id: 'lore-02',
-    fileNumber: 'Дело № 02-77',
-    year: '1977—1980',
-    title: 'Фортификация Албании и оборонная доктрина АНА',
-    classification: 'Совершенно секретно',
-    category: 'Оборона и инженерия',
-    status: 'pending',
-    outlinePrompts: [
-      'Строительство укреплений, горных застав и береговых баз.',
-      'Роль Албанской народной армии, Советского контингента и ВМФ в обороне.',
-      'Ключевые географические точки лора.',
-    ],
-    content: '',
-  },
-  {
-    id: 'lore-03',
-    fileNumber: 'Дело № 03-79',
-    year: '1979—1982',
-    title: 'Дипломатические директивы и внешние отношения',
-    classification: 'Особая папка',
-    category: 'Внешняя политика',
-    status: 'pending',
-    outlinePrompts: [
-      'Союзники, противники и нейтральные фракции в игре Cold War.',
-      'Протоколы переговоров, пактов и объявления военного положения.',
-      'Архив официальных нот и заявлений.',
-    ],
-    content: '',
-  },
-  {
-    id: 'lore-04',
-    fileNumber: 'Дело № 04-83',
-    year: '1983',
-    title: 'Внутренний устав, присяга и протоколы секретности',
-    classification: 'Для служебного пользования',
-    category: 'Нормативные акты',
-    status: 'pending',
-    outlinePrompts: [
-      'Полный текст присяги бойца НСРА.',
-      'Правила поведения в строю, радиообмена и ношения формы.',
-      'Система наград и дисциплинарных взысканий.',
-    ],
-    content: '',
-  },
-  {
-    id: 'lore-05',
-    fileNumber: 'Дело № 05-85',
-    year: '1985',
-    title: 'Особые архивные материалы и закрытые дела',
-    classification: 'Совершенно секретно',
-    category: 'Особый фонд',
-    status: 'pending',
-    outlinePrompts: [
-      'Засекреченные эпизоды истории фракции и нераскрытые документы.',
-      'Свободный раздел для будущих сюжетных арок сообщества.',
-    ],
-    content: '',
   },
 ];

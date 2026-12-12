@@ -1,26 +1,25 @@
 import { useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ArmyDeploymentSection } from './components/ArmyDeploymentSection';
+import { BattalionsSection } from './components/BattalionsSection';
+import { ConstitutionModal } from './components/ConstitutionModal';
 import { Footer } from './components/Footer';
 import { Header, type ThemeMode } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { HighCommandSection } from './components/HighCommandSection';
-import { LoreArchiveSection } from './components/LoreArchiveSection';
 import { RanksSection } from './components/RanksSection';
 import { SubfactionsSection } from './components/SubfactionsSection';
 import {
   INITIAL_DEPLOYMENTS,
   INITIAL_HIGH_COMMAND_CARDS,
-  INITIAL_LORE_FILES,
   type ArmyDeploymentRecord,
   type HighCommandCard,
-  type LoreFile,
 } from './data/factionData';
 
 const THEME_STORAGE_KEY = 'nsra-theme-mode';
-const LORE_STORAGE_KEY = 'nsra-lore-archive-v2';
-const HIGH_COMMAND_STORAGE_KEY = 'nsra-high-command-v1';
-const DEPLOYMENT_STORAGE_KEY = 'nsra-deployments-v1';
+const HIGH_COMMAND_STORAGE_KEY = 'nsra-high-command-v2';
+const CC_MEMBERS_STORAGE_KEY = 'nsra-cc-members-v1';
+const DEPLOYMENT_STORAGE_KEY = 'nsra-deployments-v2';
 
 function getInitialThemeMode(): ThemeMode {
   try {
@@ -34,12 +33,12 @@ function getInitialThemeMode(): ThemeMode {
   return 'system';
 }
 
-function loadFromStorage<T>(key: string, fallback: T[]): T[] {
+function loadArrayFromStorage<T>(key: string, fallback: T[]): T[] {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as T[];
-    if (Array.isArray(parsed) && parsed.length > 0) {
+    if (Array.isArray(parsed)) {
       return parsed;
     }
   } catch {
@@ -55,16 +54,21 @@ export default function App() {
       ? window.matchMedia('(prefers-color-scheme: dark)').matches
       : true
   );
+  const [constitutionOpen, setConstitutionOpen] = useState(false);
 
-  const [highCommandCards, setHighCommandCards] = useState<HighCommandCard[]>(() =>
-    loadFromStorage(HIGH_COMMAND_STORAGE_KEY, INITIAL_HIGH_COMMAND_CARDS)
+  const [highCommandCards, setHighCommandCards] = useState<HighCommandCard[]>(() => {
+    const loaded = loadArrayFromStorage(HIGH_COMMAND_STORAGE_KEY, INITIAL_HIGH_COMMAND_CARDS);
+    return loaded.length > 0 ? loaded : INITIAL_HIGH_COMMAND_CARDS;
+  });
+
+  const [ccMembers, setCcMembers] = useState<string[]>(() =>
+    loadArrayFromStorage<string>(CC_MEMBERS_STORAGE_KEY, [])
   );
-  const [deployments, setDeployments] = useState<ArmyDeploymentRecord[]>(() =>
-    loadFromStorage(DEPLOYMENT_STORAGE_KEY, INITIAL_DEPLOYMENTS)
-  );
-  const [loreFiles, setLoreFiles] = useState<LoreFile[]>(() =>
-    loadFromStorage(LORE_STORAGE_KEY, INITIAL_LORE_FILES)
-  );
+
+  const [deployments, setDeployments] = useState<ArmyDeploymentRecord[]>(() => {
+    const loaded = loadArrayFromStorage(DEPLOYMENT_STORAGE_KEY, INITIAL_DEPLOYMENTS);
+    return loaded.length > 0 ? loaded : INITIAL_DEPLOYMENTS;
+  });
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -98,19 +102,19 @@ export default function App() {
 
   useEffect(() => {
     try {
+      localStorage.setItem(CC_MEMBERS_STORAGE_KEY, JSON.stringify(ccMembers));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [ccMembers]);
+
+  useEffect(() => {
+    try {
       localStorage.setItem(DEPLOYMENT_STORAGE_KEY, JSON.stringify(deployments));
     } catch {
       // Ignore storage errors
     }
   }, [deployments]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(LORE_STORAGE_KEY, JSON.stringify(loreFiles));
-    } catch {
-      // Ignore storage errors
-    }
-  }, [loreFiles]);
 
   const handleToggleTheme = () => {
     setThemeMode(resolvedTheme === 'dark' ? 'light' : 'dark');
@@ -132,6 +136,14 @@ export default function App() {
     setHighCommandCards((prev) => prev.filter((c) => c.id !== id));
   };
 
+  // Central Committee roster handlers
+  const handleAddCcMember = (name: string) => {
+    setCcMembers((prev) => [...prev, name]);
+  };
+  const handleRemoveCcMember = (index: number) => {
+    setCcMembers((prev) => prev.filter((_, idx) => idx !== index));
+  };
+
   // Deployment handlers
   const handleSaveDeployment = (updated: ArmyDeploymentRecord) => {
     setDeployments((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
@@ -148,24 +160,6 @@ export default function App() {
     setDeployments((prev) => prev.filter((r) => r.id !== id));
   };
 
-  // Lore handlers
-  const handleSaveLoreFile = (updated: LoreFile) => {
-    setLoreFiles((prev) => prev.map((file) => (file.id === updated.id ? updated : file)));
-  };
-  const handleAddLoreFile = (created: LoreFile) => {
-    setLoreFiles((prev) => [...prev, created]);
-  };
-  const handleResetLoreFile = (id: string) => {
-    const original = INITIAL_LORE_FILES.find((file) => file.id === id);
-    if (!original) return;
-    setLoreFiles((prev) => prev.map((file) => (file.id === id ? original : file)));
-  };
-  const handleDeleteLoreFile = (id: string) => {
-    setLoreFiles((prev) => prev.filter((file) => file.id !== id));
-  };
-
-  const filledLoreCount = loreFiles.filter((file) => file.status === 'draft').length;
-
   return (
     <div className="min-h-screen flex flex-col bg-[var(--canvas)] text-[var(--ink)] archive-grain">
       <Header resolvedTheme={resolvedTheme} onToggleTheme={handleToggleTheme} />
@@ -174,19 +168,22 @@ export default function App() {
         <HeroSection
           themeMode={themeMode}
           onChangeThemeMode={setThemeMode}
-          filledLoreCount={filledLoreCount}
-          totalLoreCount={loreFiles.length}
+          onOpenConstitution={() => setConstitutionOpen(true)}
         />
-        <AboutSection />
+        <AboutSection onOpenConstitution={() => setConstitutionOpen(true)} />
         <RanksSection />
         <HighCommandSection
           cards={highCommandCards}
+          ccMembers={ccMembers}
           onSaveCard={handleSaveHighCommand}
           onAddCard={handleAddHighCommand}
           onResetCard={handleResetHighCommand}
           onDeleteCard={handleDeleteHighCommand}
+          onAddCcMember={handleAddCcMember}
+          onRemoveCcMember={handleRemoveCcMember}
         />
         <SubfactionsSection />
+        <BattalionsSection />
         <ArmyDeploymentSection
           records={deployments}
           onSaveRecord={handleSaveDeployment}
@@ -194,16 +191,14 @@ export default function App() {
           onResetRecord={handleResetDeployment}
           onDeleteRecord={handleDeleteDeployment}
         />
-        <LoreArchiveSection
-          loreFiles={loreFiles}
-          onSaveFile={handleSaveLoreFile}
-          onAddFile={handleAddLoreFile}
-          onResetFile={handleResetLoreFile}
-          onDeleteFile={handleDeleteLoreFile}
-        />
       </main>
 
-      <Footer />
+      <Footer onOpenConstitution={() => setConstitutionOpen(true)} />
+
+      <ConstitutionModal
+        isOpen={constitutionOpen}
+        onClose={() => setConstitutionOpen(false)}
+      />
     </div>
   );
 }

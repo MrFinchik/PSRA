@@ -74,6 +74,28 @@ export function RankEpaulette({ insignia }: { insignia: RankInsignia }) {
         />
       )}
 
+      {insignia.stripe === 'armyGeneral' && (
+        <>
+          <rect
+            x="5.5"
+            y="5.5"
+            width="51"
+            height="17"
+            stroke="var(--stamp)"
+            strokeWidth="1.5"
+          />
+          <rect
+            x="7.5"
+            y="7.5"
+            width="47"
+            height="13"
+            stroke="var(--stamp)"
+            strokeWidth="0.8"
+            strokeDasharray="2 2"
+          />
+        </>
+      )}
+
       {insignia.stripe === 'cadet' && (
         <>
           <line x1="6" y1="5.5" x2="57" y2="5.5" stroke="var(--stamp)" strokeWidth="1.4" />

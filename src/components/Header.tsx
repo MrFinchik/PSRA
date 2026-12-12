@@ -12,8 +12,8 @@ const NAV_LINKS = [
   { href: '#about', label: 'О фракции' },
   { href: '#ranks', label: 'Звания и ЦК' },
   { href: '#subfactions', label: 'Саб-фракции' },
+  { href: '#battalions', label: 'Батальоны' },
   { href: '#deployment', label: 'Army Deployment' },
-  { href: '#lore', label: 'Лор' },
 ];
 
 export function Header({ resolvedTheme, onToggleTheme }: HeaderProps) {

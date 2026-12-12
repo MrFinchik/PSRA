@@ -11,7 +11,14 @@ import { ArchivalImage } from './ArchivalGraphics';
 
 type DeploymentFilter = 'all' | DeploymentType;
 
-const AVAILABLE_UNITS = ['АНА', 'Советский контингент', 'ВМФ'];
+const AVAILABLE_UNITS = [
+  'АНА',
+  'Советский контингент',
+  'ВМФ',
+  '1-й БМП «Luanët e Detit»',
+  '6-й бат «Тога»',
+  '7-й отряд МВД «Гирокастра»',
+];
 
 interface ArmyDeploymentSectionProps {
   records: ArmyDeploymentRecord[];
@@ -163,16 +170,16 @@ export function ArmyDeploymentSection({
   const isOriginalRecord = (id: string) => INITIAL_DEPLOYMENTS.some((item) => item.id === id);
 
   return (
-    <section id="deployment" className="py-16 lg:py-24 border-b border-[var(--hairline)]">
+    <section id="deployment" className="py-16 lg:py-24">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
         {/* Section header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-[var(--hairline)]">
           <div>
             <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">
-              Раздел 05 · Хроника операций и фракционных битв в Албании
+              Раздел 06 · Хроника операций и фракционных битв в Албании
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
-              05. Army Deployment
+              06. Army Deployment
             </h2>
           </div>
 

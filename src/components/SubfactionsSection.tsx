@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
 import {
   MAIN_ARMY_UNIT,
   SUBFACTIONS,
@@ -68,7 +68,7 @@ export function SubfactionsSection() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[var(--ink-muted)] mb-3">
                   <span className="tabular-nums">{MAIN_ARMY_UNIT.fileNumber}</span>
-                  <span>{MAIN_ARMY_UNIT.roleLabel}</span>
+                  <span>{MAIN_ARMY_UNIT.gamePlatform}</span>
                 </div>
 
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink)] leading-snug">
@@ -84,33 +84,45 @@ export function SubfactionsSection() {
 
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-t border-[var(--hairline)] text-xs font-mono">
                   <div>
-                    <dt className="text-[var(--ink-muted)] mb-1">Штаб</dt>
-                    <dd className="text-[var(--ink)]">{MAIN_ARMY_UNIT.headquarters}</dd>
+                    <dt className="text-[var(--ink-muted)] mb-1">Игровая площадка</dt>
+                    <dd className="text-[var(--ink)]">{MAIN_ARMY_UNIT.gamePlatform}</dd>
                   </div>
                   <div>
-                    <dt className="text-[var(--ink-muted)] mb-1">Зачисление</dt>
-                    <dd className="text-[var(--ink)]">Все участники НСРА</dd>
+                    <dt className="text-[var(--ink-muted)] mb-1">Штаб</dt>
+                    <dd className="text-[var(--ink)]">{MAIN_ARMY_UNIT.headquarters}</dd>
                   </div>
                 </dl>
               </div>
 
-              <div className="pt-4 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-4 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-3">
                 <span className="archival-stamp">{MAIN_ARMY_UNIT.classification}</span>
 
-                <button
-                  type="button"
-                  onClick={() => setActiveDossier(MAIN_ARMY_UNIT)}
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 text-xs font-mono text-[var(--ink)] border border-[var(--hairline-strong)] bg-[var(--canvas)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
-                >
-                  <span>Открыть досье АНА</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={MAIN_ARMY_UNIT.discordUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors duration-150 whitespace-nowrap shrink-0"
+                  >
+                    <span>{MAIN_ARMY_UNIT.discordLabel}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveDossier(MAIN_ARMY_UNIT)}
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono text-[var(--ink)] border border-[var(--hairline-strong)] bg-[var(--canvas)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>Досье АНА</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           </article>
         </div>
 
-        {/* Tier 2: Official Sub-factions (ONLY Soviet Contingent & Navy) */}
+        {/* Tier 2: Official Sub-factions (Soviet Contingent & Navy in Dead Ahead) */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-5 text-xs font-mono text-[var(--ink-muted)]">
             <span className="uppercase tracking-wider text-[var(--ink)]">
@@ -126,9 +138,11 @@ export function SubfactionsSection() {
                 className="border border-[var(--hairline)] bg-[var(--surface)] p-6 flex flex-col justify-between transition-colors duration-150 hover:border-[var(--hairline-strong)]"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-4 text-xs font-mono text-[var(--ink-muted)] mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--ink-muted)] mb-4">
                     <span className="tabular-nums">{item.fileNumber}</span>
-                    <span>{item.roleLabel}</span>
+                    <span className={item.id === 'vmf' ? 'text-[var(--stamp)]' : ''}>
+                      {item.gamePlatform}
+                    </span>
                   </div>
 
                   <ArchivalImage
@@ -159,13 +173,21 @@ export function SubfactionsSection() {
                   )}
                 </div>
 
-                <div className="pt-4 border-t border-[var(--hairline)] flex items-center justify-between gap-4">
-                  <span className="archival-stamp">{item.classification}</span>
+                <div className="pt-4 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href={item.discordUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors duration-150 whitespace-nowrap shrink-0"
+                  >
+                    <span>{item.discordLabel}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </a>
 
                   <button
                     type="button"
                     onClick={() => setActiveDossier(item)}
-                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono text-[var(--ink)] border border-[var(--hairline-strong)] bg-[var(--canvas)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono text-[var(--ink)] border border-[var(--hairline-strong)] bg-[var(--canvas)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>Открыть досье</span>
                     <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -197,7 +219,7 @@ export function SubfactionsSection() {
                   <span aria-hidden="true">·</span>
                   <span>Индекс {activeDossier.code}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{activeDossier.roleLabel}</span>
+                  <span>{activeDossier.gamePlatform}</span>
                 </div>
                 <h3
                   id="subfaction-modal-title"
@@ -214,7 +236,7 @@ export function SubfactionsSection() {
                 type="button"
                 onClick={() => setActiveDossier(null)}
                 aria-label="Закрыть досье"
-                className="inline-flex items-center justify-center w-10 h-10 border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
+                className="inline-flex items-center justify-center w-10 h-10 border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -266,19 +288,29 @@ export function SubfactionsSection() {
               </div>
               <div>
                 <dt className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-1">
-                  Порядок зачисления
+                  Игровая площадка
                 </dt>
                 <dd className="text-xs sm:text-[13px] font-mono text-[var(--ink)]">
-                  {activeDossier.entryNotes}
+                  {activeDossier.gamePlatform}
                 </dd>
               </div>
             </dl>
 
-            <div className="pt-5 border-t border-[var(--hairline)] flex justify-end">
+            <div className="pt-5 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={activeDossier.discordUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors"
+              >
+                <span>{activeDossier.discordLabel}</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+
               <button
                 type="button"
                 onClick={() => setActiveDossier(null)}
-                className="min-h-[40px] px-5 py-2 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] cursor-pointer transition-colors duration-150"
+                className="min-h-[40px] px-5 py-2 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] cursor-pointer transition-colors"
               >
                 Закрыть досье
               </button>

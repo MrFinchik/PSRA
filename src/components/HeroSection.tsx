@@ -1,20 +1,19 @@
-import { ArrowDownRight, FolderOpen, Monitor, Moon, Sun } from 'lucide-react';
-import { HERO_MEDIA } from '../data/factionData';
+import { BookOpen, ExternalLink, Monitor, Moon, Sun } from 'lucide-react';
+import { OFFICIAL_LINKS } from '../data/constitutionData';
+import { FACTION_RANKS, HERO_MEDIA, NAVAL_RANKS } from '../data/factionData';
 import type { ThemeMode } from './Header';
 import { ArchivalImage } from './ArchivalGraphics';
 
 interface HeroSectionProps {
   themeMode: ThemeMode;
   onChangeThemeMode: (mode: ThemeMode) => void;
-  filledLoreCount: number;
-  totalLoreCount: number;
+  onOpenConstitution: () => void;
 }
 
 export function HeroSection({
   themeMode,
   onChangeThemeMode,
-  filledLoreCount,
-  totalLoreCount,
+  onOpenConstitution,
 }: HeroSectionProps) {
   return (
     <section id="top" className="pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-[var(--hairline)]">
@@ -29,11 +28,11 @@ export function HeroSection({
                 <span aria-hidden="true">·</span>
                 <span>Тирана</span>
                 <span aria-hidden="true">·</span>
-                <span>Roblox Cold War</span>
+                <span>Cold War / Dead Ahead</span>
               </div>
 
               <div className="mb-5">
-                <span className="archival-stamp">Совершенно секретно · Макет архива</span>
+                <span className="archival-stamp">Совершенно секретно · Архив НСРА</span>
               </div>
 
               <h1 className="font-display font-bold text-[clamp(2.35rem,4.1vw,3.65rem)] leading-[1.06] tracking-tight text-[var(--ink)] text-balance mb-6">
@@ -41,27 +40,30 @@ export function HeroSection({
               </h1>
 
               <p className="font-mono text-sm sm:text-[15px] leading-[1.7] text-[var(--ink-muted)] max-w-xl mb-8">
-                Официальный архивный макет фракции НСРА для роблокс-проекта Cold War.
-                Внутренний реестр объединяет табель званий, карточки высших чинов ЦК,
-                досье АНА и саб-фракций, сводки Army Deployment и закрытый фонд лора.
+                Официальный архивный портал фракции НСРА: сухопутные и флотские звания,
+                состав министерств и ЦК, Албанская народная армия, саб-фракции, батальоны,
+                сводки Army Deployment и полная Конституция республики.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-[var(--hairline)]">
-              <a
-                href="#deployment"
-                className="inline-flex items-center gap-2.5 min-h-[44px] px-5 py-2.5 text-sm font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
+            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[var(--hairline)]">
+              <button
+                type="button"
+                onClick={onOpenConstitution}
+                className="inline-flex items-center gap-2.5 min-h-[44px] px-5 py-2.5 text-sm font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
               >
-                <FolderOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Army Deployment</span>
-              </a>
+                <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Конституция НСРА</span>
+              </button>
 
               <a
-                href="#command"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-2 py-2 text-sm font-mono text-[var(--ink)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
+                href={OFFICIAL_LINKS.nsraDiscord}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-sm font-mono border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
               >
-                <span>Карточки высших чинов</span>
-                <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Discord НСРА</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -81,21 +83,21 @@ export function HeroSection({
         {/* Full-width 4-column Operational Archival Utility Strip */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-[var(--hairline)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--hairline)]">
           <div className="py-4 sm:pr-5">
-            <div className="text-xs font-mono text-[var(--ink-muted)] mb-1">Государство</div>
-            <div className="text-sm font-mono text-[var(--ink)]">НСРА · АНА / СК / ВМФ</div>
+            <div className="text-xs font-mono text-[var(--ink-muted)] mb-1">Состав сил</div>
+            <div className="text-sm font-mono text-[var(--ink)]">АНА · СК · ВМФ</div>
           </div>
 
           <div className="py-4 sm:px-5">
-            <div className="text-xs font-mono text-[var(--ink-muted)] mb-1">Опись разделов</div>
+            <div className="text-xs font-mono text-[var(--ink-muted)] mb-1">Табель званий</div>
             <div className="text-sm font-mono text-[var(--ink)] tabular-nums">
-              06 глав · 19 званий
+              {FACTION_RANKS.length} АНА · {NAVAL_RANKS.length} ВМФ
             </div>
           </div>
 
           <div className="py-4 sm:pr-5 lg:px-5 sm:border-t lg:border-t-0 border-[var(--hairline)]">
-            <div className="text-xs font-mono text-[var(--ink-muted)] mb-1">Фонд лора</div>
+            <div className="text-xs font-mono text-[var(--ink-muted)] mb-1">Батальоны и части</div>
             <div className="text-sm font-mono text-[var(--ink)] tabular-nums">
-              Заполнено {filledLoreCount} из {totalLoreCount} дел
+              05 подразделений · МВД
             </div>
           </div>
 

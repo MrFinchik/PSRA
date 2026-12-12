@@ -1,22 +1,28 @@
 import { useEffect, useState } from 'react';
-import { Pencil, Plus, RotateCcw, Trash2, X } from 'lucide-react';
+import { Pencil, Plus, RotateCcw, Trash2, Users, X } from 'lucide-react';
 import { INITIAL_HIGH_COMMAND_CARDS, type HighCommandCard } from '../data/factionData';
 import { NsraEmblem } from './ArchivalGraphics';
 
 interface HighCommandSectionProps {
   cards: HighCommandCard[];
+  ccMembers: string[];
   onSaveCard: (updated: HighCommandCard) => void;
   onAddCard: (created: HighCommandCard) => void;
   onResetCard: (id: string) => void;
   onDeleteCard: (id: string) => void;
+  onAddCcMember: (name: string) => void;
+  onRemoveCcMember: (index: number) => void;
 }
 
 export function HighCommandSection({
   cards,
+  ccMembers,
   onSaveCard,
   onAddCard,
   onResetCard,
   onDeleteCard,
+  onAddCcMember,
+  onRemoveCcMember,
 }: HighCommandSectionProps) {
   const [editingCard, setEditingCard] = useState<HighCommandCard | null>(null);
   const [office, setOffice] = useState('');
@@ -26,6 +32,7 @@ export function HighCommandSection({
   const [clearance, setClearance] = useState('Особая папка');
   const [responsibilities, setResponsibilities] = useState('');
   const [notes, setNotes] = useState('');
+  const [newCcMember, setNewCcMember] = useState('');
 
   const assignedCount = cards.filter((c) => c.status === 'assigned').length;
 
@@ -58,9 +65,9 @@ export function HighCommandSection({
     const num = String(cards.length + 1).padStart(2, '0');
     const created: HighCommandCard = {
       id: `hc-custom-${Date.now()}`,
-      cardNumber: `Карта № ЦК-${num}`,
-      office: 'Член Центрального комитета',
-      department: 'Центральный комитет НСРА',
+      cardNumber: `Карта № ${num}`,
+      office: 'Высшая должность НСРА',
+      department: 'Совет министров / Командование',
       holderName: '',
       rankTitle: 'Назначается позже',
       status: 'vacant',
@@ -90,6 +97,14 @@ export function HighCommandSection({
     setEditingCard(null);
   };
 
+  const handleAddCcSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = newCcMember.trim();
+    if (!cleaned) return;
+    onAddCcMember(cleaned);
+    setNewCcMember('');
+  };
+
   const isOriginalCard = (id: string) =>
     INITIAL_HIGH_COMMAND_CARDS.some((card) => card.id === id);
 
@@ -100,16 +115,16 @@ export function HighCommandSection({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[var(--hairline)]">
           <div>
             <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">
-              Раздел 03 · Руководящие должности и Центральный комитет
+              Раздел 03 · Совет министров, высшие посты и Центральный комитет
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
-              03. Высшие чины и должности ЦК
+              03. Высшие чины и ЦК
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
             <span className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
-              Заполнено {assignedCount} из {cards.length} карточек
+              Назначено {assignedCount} из {cards.length} постов
             </span>
             <button
               type="button"
@@ -122,15 +137,8 @@ export function HighCommandSection({
           </div>
         </div>
 
-        {/* Explanatory note */}
-        <div className="border border-[var(--hairline)] bg-[var(--surface)] p-5 mb-8 text-xs sm:text-[13.5px] font-mono leading-[1.68] text-[var(--ink-muted)]">
-          Членство в ЦК и высшие посты управления являются отдельными должностями и не
-          смешиваются с воинскими званиями. Карточки ниже подготовлены под заполнение
-          позывных, званий и полномочий всех высших чинов фракции.
-        </div>
-
-        {/* 3-column Archival Personnel Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 3x2 Ministries & High Leadership Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
           {cards.map((card) => {
             const isAssigned = card.status === 'assigned';
             return (
@@ -154,16 +162,15 @@ export function HighCommandSection({
                     <NsraEmblem className="w-9 h-9 text-[var(--ink-muted)] shrink-0 opacity-75" />
                   </div>
 
-                  {/* Holder Identity Slot */}
                   <dl className="space-y-3 mb-5 text-xs font-mono">
                     <div>
                       <dt className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] mb-1">
-                        Позывной / Ник (Roblox)
+                        Позывной / Ник
                       </dt>
                       <dd
                         className={
                           isAssigned
-                            ? 'text-sm text-[var(--ink)] font-semibold'
+                            ? 'text-sm text-[var(--ink)] font-semibold border border-[var(--hairline-strong)] px-2.5 py-1.5 bg-[var(--canvas)]'
                             : 'text-xs text-[var(--ink-muted)] border border-dashed border-[var(--hairline-strong)] px-2.5 py-1.5 bg-[var(--canvas)]'
                         }
                       >
@@ -173,7 +180,7 @@ export function HighCommandSection({
 
                     <div>
                       <dt className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] mb-0.5">
-                        Воинское звание
+                        Статус / Звание
                       </dt>
                       <dd className="text-[var(--ink)]">{card.rankTitle}</dd>
                     </div>
@@ -210,6 +217,90 @@ export function HighCommandSection({
               </article>
             );
           })}
+        </div>
+
+        {/* Dedicated Large Full-Width Panel for Central Committee (ЦК) */}
+        <div className="border border-[var(--hairline-strong)] bg-[var(--surface)] p-6 sm:p-8">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 mb-6 border-b border-[var(--hairline)]">
+            <div className="max-w-2xl">
+              <div className="flex flex-wrap items-center gap-3 mb-2">
+                <span className="archival-stamp">Высший коллегиальный орган</span>
+                <span className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
+                  Состав ЦК: {ccMembers.length} записей
+                </span>
+              </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink)] mt-2">
+                Центральный комитет НСРА (ЦК)
+              </h3>
+              <p className="font-mono text-xs sm:text-[14px] leading-[1.7] text-[var(--ink)] mt-2.5">
+                Основное назначение ЦК: принятие ключевых стратегических, кадровых и
+                политических решений для фракции, утверждение поправок в Конституцию и
+                рассмотрение апелляций.
+              </p>
+            </div>
+
+            <form
+              onSubmit={handleAddCcSubmit}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0 w-full lg:w-auto"
+            >
+              <input
+                type="text"
+                value={newCcMember}
+                onChange={(e) => setNewCcMember(e.target.value)}
+                placeholder="Ник / позывной члена ЦК..."
+                aria-label="Добавить ник члена ЦК"
+                className="min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--canvas)] border border-[var(--hairline-strong)] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--stamp)] sm:w-60"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 text-xs font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Добавить в ЦК</span>
+              </button>
+            </form>
+          </div>
+
+          {ccMembers.length === 0 ? (
+            <div className="border border-dashed border-[var(--hairline-strong)] bg-[var(--canvas)] p-6 text-center">
+              <Users
+                className="w-6 h-6 text-[var(--ink-muted)] mx-auto mb-2.5"
+                aria-hidden="true"
+              />
+              <div className="font-mono text-xs sm:text-sm text-[var(--ink)] mb-1">
+                Список членов Центрального комитета подготовлен к заполнению
+              </div>
+              <p className="font-mono text-xs text-[var(--ink-muted)] max-w-xl mx-auto">
+                Здесь будут размещены ники всех членов ЦК НСРА. Вы можете добавить их
+                сейчас через форму выше (сохраняется локально) или заполнить единым
+                списком позже.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {ccMembers.map((member, index) => (
+                <div
+                  key={`${member}-${index}`}
+                  className="flex items-center justify-between gap-2 px-3.5 py-2.5 border border-[var(--hairline)] bg-[var(--canvas)] text-xs font-mono"
+                >
+                  <div className="min-w-0 flex items-center gap-2">
+                    <span className="text-[var(--stamp)] tabular-nums shrink-0">
+                      {String(index + 1).padStart(2, '0')}.
+                    </span>
+                    <span className="text-[var(--ink)] truncate">{member}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveCcMember(index)}
+                    aria-label={`Удалить ${member} из списка ЦК`}
+                    className="text-[var(--ink-muted)] hover:text-[var(--stamp)] cursor-pointer shrink-0 p-1"
+                  >
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -278,7 +369,7 @@ export function HighCommandSection({
                     htmlFor="hc-holder"
                     className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                   >
-                    Позывной / Ник Roblox
+                    Позывной / Ник (Roblox)
                   </label>
                   <input
                     id="hc-holder"
@@ -295,14 +386,14 @@ export function HighCommandSection({
                     htmlFor="hc-rank"
                     className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                   >
-                    Воинское звание
+                    Статус / Звание
                   </label>
                   <input
                     id="hc-rank"
                     type="text"
                     value={rankTitle}
                     onChange={(e) => setRankTitle(e.target.value)}
-                    placeholder="Например: Генерал-лейтенант"
+                    placeholder="Например: Генерал Армии"
                     className="w-full min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--stamp)]"
                   />
                 </div>
@@ -314,7 +405,7 @@ export function HighCommandSection({
                     htmlFor="hc-dept"
                     className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                   >
-                    Ведомство / Орган
+                    Ведомство / Министерство
                   </label>
                   <input
                     id="hc-dept"
@@ -363,15 +454,14 @@ export function HighCommandSection({
                   htmlFor="hc-notes"
                   className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                 >
-                  Дополнительные заметки
+                  Заметки
                 </label>
                 <input
                   id="hc-notes"
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Необязательно"
-                  className="w-full min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--stamp)]"
+                  className="w-full min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--ink)] focus:outline-none focus:border-[var(--stamp)]"
                 />
               </div>
 
