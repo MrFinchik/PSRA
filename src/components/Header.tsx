@@ -10,8 +10,9 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { href: '#about', label: 'О фракции' },
-  { href: '#ranks', label: 'Звания' },
+  { href: '#ranks', label: 'Звания и ЦК' },
   { href: '#subfactions', label: 'Саб-фракции' },
+  { href: '#deployment', label: 'Army Deployment' },
   { href: '#lore', label: 'Лор' },
 ];
 

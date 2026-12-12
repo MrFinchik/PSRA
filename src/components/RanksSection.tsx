@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { ArrowDownRight, ChevronDown, ChevronUp, Search } from 'lucide-react';
 import {
   FACTION_RANKS,
   RANK_CATEGORY_LABELS,
@@ -8,7 +8,7 @@ import {
 } from '../data/factionData';
 import { RankEpaulette } from './ArchivalGraphics';
 
-const CATEGORY_ORDER: RankCategory[] = ['all', 'enlisted', 'nco', 'officer', 'command'];
+const CATEGORY_ORDER: RankCategory[] = ['all', 'enlisted', 'nco', 'warrant', 'officer', 'command'];
 
 export function RanksSection() {
   const [activeCategory, setActiveCategory] = useState<RankCategory>('all');
@@ -40,14 +40,24 @@ export function RanksSection() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[var(--hairline)]">
           <div>
             <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">
-              Раздел 02 · Вертикаль подчинения
+              Раздел 02 · Воинская вертикаль (должности ЦК вынесены в главу 03)
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
               02. Звания фракции
             </h2>
           </div>
-          <div className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
-            Показано {filteredRanks.length} из {FACTION_RANKS.length} ступеней
+
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
+            <span className="text-[var(--ink-muted)] tabular-nums">
+              Показано {filteredRanks.length} из {FACTION_RANKS.length} званий
+            </span>
+            <a
+              href="#command"
+              className="inline-flex items-center gap-1 text-[var(--stamp)] hover:underline whitespace-nowrap"
+            >
+              <span>К должностям ЦК</span>
+              <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
@@ -67,7 +77,7 @@ export function RanksSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`min-h-[36px] px-3.5 py-1.5 text-xs font-mono transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--stamp)] ${
+                  className={`min-h-[36px] px-3 py-1.5 text-xs font-mono transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--stamp)] ${
                     isActive
                       ? 'bg-[var(--ink)] text-[var(--canvas)]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -79,7 +89,7 @@ export function RanksSection() {
             })}
           </div>
 
-          <div className="relative w-full lg:w-72">
+          <div className="relative w-full lg:w-64 shrink-0">
             <Search
               className="w-4 h-4 text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
@@ -97,12 +107,11 @@ export function RanksSection() {
 
         {/* Archival Rank Table */}
         <div className="border border-[var(--hairline)] bg-[var(--surface)]">
-          {/* Desktop table column headers */}
           <div className="hidden md:grid grid-cols-12 gap-4 px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)] border-b border-[var(--hairline-strong)] bg-[var(--surface-elevated)]">
             <div className="col-span-1">Код</div>
-            <div className="col-span-2">Знак</div>
+            <div className="col-span-2">Погон</div>
             <div className="col-span-4">Звание / Shqip</div>
-            <div className="col-span-2">Категория</div>
+            <div className="col-span-2">Состав</div>
             <div className="col-span-2">Допуск</div>
             <div className="col-span-1 text-right">Карта</div>
           </div>
@@ -179,7 +188,6 @@ export function RanksSection() {
                       </div>
                     </button>
 
-                    {/* Expanded Service Card */}
                     {isExpanded && (
                       <div className="px-5 pb-5 pt-3 border-t border-[var(--hairline)] bg-[var(--canvas)]">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

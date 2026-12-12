@@ -42,25 +42,25 @@ export function HeroSection({
 
               <p className="font-mono text-sm sm:text-[15px] leading-[1.7] text-[var(--ink-muted)] max-w-xl mb-8">
                 Официальный архивный макет фракции НСРА для роблокс-проекта Cold War.
-                Внутренний реестр содержит описание доктрины, табель о рангах, досье
-                подразделений и подготовленный фонд секретных дел для заполнения лора.
+                Внутренний реестр объединяет табель званий, карточки высших чинов ЦК,
+                досье АНА и саб-фракций, сводки Army Deployment и закрытый фонд лора.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-[var(--hairline)]">
               <a
-                href="#subfactions"
+                href="#deployment"
                 className="inline-flex items-center gap-2.5 min-h-[44px] px-5 py-2.5 text-sm font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
               >
                 <FolderOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Открыть картотеку</span>
+                <span>Army Deployment</span>
               </a>
 
               <a
-                href="#lore"
+                href="#command"
                 className="inline-flex items-center gap-1.5 min-h-[44px] px-2 py-2 text-sm font-mono text-[var(--ink)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
               >
-                <span>Перейти к делам лора</span>
+                <span>Карточки высших чинов</span>
                 <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
@@ -82,13 +82,13 @@ export function HeroSection({
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-[var(--hairline)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--hairline)]">
           <div className="py-4 sm:pr-5">
             <div className="text-xs font-mono text-[var(--ink-muted)] mb-1">Государство</div>
-            <div className="text-sm font-mono text-[var(--ink)]">НСРА · Тирана</div>
+            <div className="text-sm font-mono text-[var(--ink)]">НСРА · АНА / СК / ВМФ</div>
           </div>
 
           <div className="py-4 sm:px-5">
             <div className="text-xs font-mono text-[var(--ink-muted)] mb-1">Опись разделов</div>
             <div className="text-sm font-mono text-[var(--ink)] tabular-nums">
-              04 раздела · 12 званий
+              06 глав · 19 званий
             </div>
           </div>
 

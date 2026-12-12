@@ -17,15 +17,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[var(--ink-muted)]">
+        <div className="flex flex-wrap items-center gap-5 text-xs font-mono text-[var(--ink-muted)]">
           <a href="#about" className="hover:text-[var(--ink)] transition-colors">
             О фракции
           </a>
           <a href="#ranks" className="hover:text-[var(--ink)] transition-colors">
             Звания
           </a>
+          <a href="#command" className="hover:text-[var(--ink)] transition-colors">
+            Высшие чины
+          </a>
           <a href="#subfactions" className="hover:text-[var(--ink)] transition-colors">
             Саб-фракции
+          </a>
+          <a href="#deployment" className="hover:text-[var(--ink)] transition-colors">
+            Army Deployment
           </a>
           <a href="#lore" className="hover:text-[var(--ink)] transition-colors">
             Лор

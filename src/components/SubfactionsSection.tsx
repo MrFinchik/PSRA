@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
-import { SUBFACTIONS, type SubfactionDossier } from '../data/factionData';
+import {
+  MAIN_ARMY_UNIT,
+  SUBFACTIONS,
+  type MilitaryUnitDossier,
+} from '../data/factionData';
 import { ArchivalImage } from './ArchivalGraphics';
 
 export function SubfactionsSection() {
-  const [activeDossier, setActiveDossier] = useState<SubfactionDossier | null>(null);
+  const [activeDossier, setActiveDossier] = useState<MilitaryUnitDossier | null>(null);
 
   useEffect(() => {
     if (!activeDossier) return;
@@ -26,73 +30,154 @@ export function SubfactionsSection() {
     <section id="subfactions" className="py-16 lg:py-24 border-b border-[var(--hairline)]">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
         {/* Section header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-12 border-b border-[var(--hairline)]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-[var(--hairline)]">
           <div>
             <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">
-              Раздел 03 · Ведомства и подразделения
+              Раздел 04 · Основная армия и приданные саб-фракции
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
-              03. Саб-фракции
+              04. Вооруженные силы и саб-фракции
             </h2>
           </div>
           <div className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
-            В картотеке {SUBFACTIONS.length} подразделения
+            01 основная сила · 02 саб-фракции
           </div>
         </div>
 
-        {/* 2x2 Editorial Dossier Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {SUBFACTIONS.map((item) => (
-            <article
-              key={item.id}
-              className="border border-[var(--hairline)] bg-[var(--surface)] p-6 flex flex-col justify-between transition-colors duration-150 hover:border-[var(--hairline-strong)]"
-            >
+        {/* Tier 1: Main Military Unit (ANA — explicitly NOT a sub-faction) */}
+        <div className="mb-12">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs font-mono text-[var(--ink-muted)]">
+            <span className="uppercase tracking-wider text-[var(--ink)]">
+              Основная боевая единица фракции
+            </span>
+            <span>Не является саб-фракцией · Базовый состав НСРА</span>
+          </div>
+
+          <article className="border border-[var(--hairline-strong)] bg-[var(--surface)] p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 flex flex-col">
+              <ArchivalImage
+                src={MAIN_ARMY_UNIT.image}
+                alt={`${MAIN_ARMY_UNIT.name} — архивная фотография`}
+                caption={MAIN_ARMY_UNIT.imageCaption}
+                aspectClass="aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[260px]"
+                className="h-full"
+              />
+            </div>
+
+            <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-4 text-xs font-mono text-[var(--ink-muted)] mb-4">
-                  <span className="tabular-nums">{item.fileNumber}</span>
-                  <span>{item.roleLabel}</span>
+                <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[var(--ink-muted)] mb-3">
+                  <span className="tabular-nums">{MAIN_ARMY_UNIT.fileNumber}</span>
+                  <span>{MAIN_ARMY_UNIT.roleLabel}</span>
                 </div>
 
-                <ArchivalImage
-                  src={item.image}
-                  alt={`${item.name} — архивная фотография подразделения`}
-                  caption={item.imageCaption}
-                  aspectClass="aspect-[4/3]"
-                  className="mb-5"
-                />
-
-                <div className="mb-4">
-                  <h3 className="font-display text-2xl font-semibold text-[var(--ink)] leading-snug">
-                    {item.name}
-                  </h3>
-                  <div className="text-xs font-mono text-[var(--ink-muted)] mt-1">
-                    {item.albanianName}
-                  </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink)] leading-snug">
+                  {MAIN_ARMY_UNIT.name}
+                </h3>
+                <div className="text-xs font-mono text-[var(--ink-muted)] mt-1 mb-5">
+                  {MAIN_ARMY_UNIT.albanianName}
                 </div>
 
-                <p className="font-mono text-xs sm:text-[13.5px] leading-[1.7] text-[var(--ink-muted)] mb-6">
-                  {item.summary}
+                <p className="font-serif text-[15.5px] leading-[1.78] text-[var(--ink)] mb-6">
+                  {MAIN_ARMY_UNIT.summary}
                 </p>
+
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-t border-[var(--hairline)] text-xs font-mono">
+                  <div>
+                    <dt className="text-[var(--ink-muted)] mb-1">Штаб</dt>
+                    <dd className="text-[var(--ink)]">{MAIN_ARMY_UNIT.headquarters}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--ink-muted)] mb-1">Зачисление</dt>
+                    <dd className="text-[var(--ink)]">Все участники НСРА</dd>
+                  </div>
+                </dl>
               </div>
 
-              <div className="pt-4 border-t border-[var(--hairline)] flex items-center justify-between gap-4">
-                <span className="archival-stamp">{item.classification}</span>
+              <div className="pt-4 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-4">
+                <span className="archival-stamp">{MAIN_ARMY_UNIT.classification}</span>
 
                 <button
                   type="button"
-                  onClick={() => setActiveDossier(item)}
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono text-[var(--ink)] border border-[var(--hairline-strong)] bg-[var(--canvas)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
+                  onClick={() => setActiveDossier(MAIN_ARMY_UNIT)}
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 text-xs font-mono text-[var(--ink)] border border-[var(--hairline-strong)] bg-[var(--canvas)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
                 >
-                  <span>Открыть досье</span>
+                  <span>Открыть досье АНА</span>
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </button>
               </div>
-            </article>
-          ))}
+            </div>
+          </article>
+        </div>
+
+        {/* Tier 2: Official Sub-factions (ONLY Soviet Contingent & Navy) */}
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5 text-xs font-mono text-[var(--ink-muted)]">
+            <span className="uppercase tracking-wider text-[var(--ink)]">
+              Официальные саб-фракции НСРА
+            </span>
+            <span>Подробные описания будут дополнены позже</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            {SUBFACTIONS.map((item) => (
+              <article
+                key={item.id}
+                className="border border-[var(--hairline)] bg-[var(--surface)] p-6 flex flex-col justify-between transition-colors duration-150 hover:border-[var(--hairline-strong)]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 text-xs font-mono text-[var(--ink-muted)] mb-4">
+                    <span className="tabular-nums">{item.fileNumber}</span>
+                    <span>{item.roleLabel}</span>
+                  </div>
+
+                  <ArchivalImage
+                    src={item.image}
+                    alt={`${item.name} — архивная фотография саб-фракции`}
+                    caption={item.imageCaption}
+                    aspectClass="aspect-[4/3]"
+                    className="mb-5"
+                  />
+
+                  <div className="mb-4">
+                    <h3 className="font-display text-2xl font-semibold text-[var(--ink)] leading-snug">
+                      {item.name}
+                    </h3>
+                    <div className="text-xs font-mono text-[var(--ink-muted)] mt-1">
+                      {item.albanianName}
+                    </div>
+                  </div>
+
+                  <p className="font-mono text-xs sm:text-[13.5px] leading-[1.7] text-[var(--ink-muted)] mb-5">
+                    {item.summary}
+                  </p>
+
+                  {item.draftNotice && (
+                    <div className="text-[11px] font-mono text-[var(--stamp)] pb-5">
+                      Пометка архива: {item.draftNotice}
+                    </div>
+                  )}
+                </div>
+
+                <div className="pt-4 border-t border-[var(--hairline)] flex items-center justify-between gap-4">
+                  <span className="archival-stamp">{item.classification}</span>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveDossier(item)}
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono text-[var(--ink)] border border-[var(--hairline-strong)] bg-[var(--canvas)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
+                  >
+                    <span>Открыть досье</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Subfaction Dossier Modal */}
+      {/* Unit / Subfaction Dossier Modal */}
       {activeDossier && (
         <div
           role="dialog"
@@ -105,7 +190,6 @@ export function SubfactionsSection() {
             className="w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-[var(--hairline-strong)] bg-[var(--canvas)] text-[var(--ink)] p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Dossier top bar */}
             <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-[var(--hairline)]">
               <div>
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[var(--ink-muted)] mb-2">
@@ -136,7 +220,7 @@ export function SubfactionsSection() {
               </button>
             </div>
 
-            <div className="mb-6 flex items-center justify-between gap-4">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <span className="archival-stamp">{activeDossier.classification}</span>
               <span className="text-xs font-mono text-[var(--ink-muted)]">
                 Штаб: {activeDossier.headquarters}
@@ -155,10 +239,9 @@ export function SubfactionsSection() {
               {activeDossier.description}
             </p>
 
-            {/* Operational Tasks */}
             <div className="py-5 border-t border-[var(--hairline)]">
               <div className="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-3">
-                Основные задачи подразделения
+                Основные задачи
               </div>
               <ol className="space-y-2.5 font-mono text-xs sm:text-[13px] leading-relaxed text-[var(--ink)]">
                 {activeDossier.tasks.map((task, index) => (
@@ -172,7 +255,6 @@ export function SubfactionsSection() {
               </ol>
             </div>
 
-            {/* Metadata grid */}
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-5 border-t border-[var(--hairline)]">
               <div>
                 <dt className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-1">

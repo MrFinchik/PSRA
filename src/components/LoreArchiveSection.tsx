@@ -171,10 +171,10 @@ export function LoreArchiveSection({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[var(--hairline)]">
           <div>
             <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">
-              Раздел 04 · Зарезервированный секретный фонд
+              Раздел 06 · Зарезервированный секретный фонд
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
-              04. Архив лора
+              06. Архив лора
             </h2>
           </div>
           <div className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
