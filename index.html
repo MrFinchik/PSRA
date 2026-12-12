@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>НСРА — Архив фракции Cold War</title>
+    <meta
+      name="description"
+      content="Интерактивный сайт-макет фракции Народная Социалистическая Республика Албания (НСРА) для Roblox-игры Cold War в эстетике секретных архивных документов."
+    />
+    <meta property="og:title" content="НСРА — Архив фракции Cold War" />
+    <meta
+      property="og:description"
+      content="Официальный архивный макет фракции Народная Социалистическая Республика Албания (НСРА): о фракции, звания, саб-фракции и секретные дела лора."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Mono&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nsra-theme-mode');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-[#9B1C1C] selection:text-[#F4F1E8] dark:selection:bg-[#D9463E] dark:selection:text-[#141513]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
