@@ -5,9 +5,14 @@ import {
   SUBFACTIONS,
   type MilitaryUnitDossier,
 } from '../data/factionData';
+import type { Translations } from '../data/i18n';
 import { ArchivalImage } from './ArchivalGraphics';
 
-export function SubfactionsSection() {
+interface SubfactionsSectionProps {
+  t: Translations['subfactions'];
+}
+
+export function SubfactionsSection({ t }: SubfactionsSectionProps) {
   const [activeDossier, setActiveDossier] = useState<MilitaryUnitDossier | null>(null);
 
   useEffect(() => {
@@ -32,32 +37,30 @@ export function SubfactionsSection() {
         {/* Section header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-[var(--hairline)]">
           <div>
-            <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">
-              Раздел 04 · Основная армия и приданные саб-фракции
-            </div>
+            <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">{t.kicker}</div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
-              04. Вооруженные силы и саб-фракции
+              {t.title}
             </h2>
           </div>
           <div className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
-            01 основная сила · 02 саб-фракции
+            {t.countLabel}
           </div>
         </div>
 
-        {/* Tier 1: Main Military Unit (ANA — explicitly NOT a sub-faction) */}
+        {/* Tier 1: Main Military Unit (ANA) */}
         <div className="mb-12">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs font-mono text-[var(--ink-muted)]">
             <span className="uppercase tracking-wider text-[var(--ink)]">
-              Основная боевая единица фракции
+              {t.mainUnitHeading}
             </span>
-            <span>Не является саб-фракцией · Базовый состав НСРА</span>
+            <span>{t.mainUnitSub}</span>
           </div>
 
           <article className="border border-[var(--hairline-strong)] bg-[var(--surface)] p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-5 flex flex-col">
               <ArchivalImage
                 src={MAIN_ARMY_UNIT.image}
-                alt={`${MAIN_ARMY_UNIT.name} — архивная фотография`}
+                alt={`${MAIN_ARMY_UNIT.name}`}
                 caption={MAIN_ARMY_UNIT.imageCaption}
                 aspectClass="aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[260px]"
                 className="h-full"
@@ -84,11 +87,11 @@ export function SubfactionsSection() {
 
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-t border-[var(--hairline)] text-xs font-mono">
                   <div>
-                    <dt className="text-[var(--ink-muted)] mb-1">Игровая площадка</dt>
+                    <dt className="text-[var(--ink-muted)] mb-1">{t.platformLabel}</dt>
                     <dd className="text-[var(--ink)]">{MAIN_ARMY_UNIT.gamePlatform}</dd>
                   </div>
                   <div>
-                    <dt className="text-[var(--ink-muted)] mb-1">Штаб</dt>
+                    <dt className="text-[var(--ink-muted)] mb-1">{t.hqLabel}</dt>
                     <dd className="text-[var(--ink)]">{MAIN_ARMY_UNIT.headquarters}</dd>
                   </div>
                 </dl>
@@ -113,7 +116,7 @@ export function SubfactionsSection() {
                     onClick={() => setActiveDossier(MAIN_ARMY_UNIT)}
                     className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono text-[var(--ink)] border border-[var(--hairline-strong)] bg-[var(--canvas)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <span>Досье АНА</span>
+                    <span>{t.openAnaDossier}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </button>
                 </div>
@@ -122,13 +125,13 @@ export function SubfactionsSection() {
           </article>
         </div>
 
-        {/* Tier 2: Official Sub-factions (Soviet Contingent & Navy in Dead Ahead) */}
+        {/* Tier 2: Official Sub-factions */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-5 text-xs font-mono text-[var(--ink-muted)]">
             <span className="uppercase tracking-wider text-[var(--ink)]">
-              Официальные саб-фракции НСРА
+              {t.subfactionsHeading}
             </span>
-            <span>Подробные описания будут дополнены позже</span>
+            <span>{t.subfactionsSub}</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
@@ -147,7 +150,7 @@ export function SubfactionsSection() {
 
                   <ArchivalImage
                     src={item.image}
-                    alt={`${item.name} — архивная фотография саб-фракции`}
+                    alt={item.name}
                     caption={item.imageCaption}
                     aspectClass="aspect-[4/3]"
                     className="mb-5"
@@ -168,7 +171,7 @@ export function SubfactionsSection() {
 
                   {item.draftNotice && (
                     <div className="text-[11px] font-mono text-[var(--stamp)] pb-5">
-                      Пометка архива: {item.draftNotice}
+                      {t.archiveNotePrefix} {item.draftNotice}
                     </div>
                   )}
                 </div>
@@ -189,7 +192,7 @@ export function SubfactionsSection() {
                     onClick={() => setActiveDossier(item)}
                     className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono text-[var(--ink)] border border-[var(--hairline-strong)] bg-[var(--canvas)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <span>Открыть досье</span>
+                    <span>{t.openDossier}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </button>
                 </div>
@@ -217,7 +220,7 @@ export function SubfactionsSection() {
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[var(--ink-muted)] mb-2">
                   <span className="tabular-nums">{activeDossier.fileNumber}</span>
                   <span aria-hidden="true">·</span>
-                  <span>Индекс {activeDossier.code}</span>
+                  <span>{activeDossier.code}</span>
                   <span aria-hidden="true">·</span>
                   <span>{activeDossier.gamePlatform}</span>
                 </div>
@@ -235,7 +238,7 @@ export function SubfactionsSection() {
               <button
                 type="button"
                 onClick={() => setActiveDossier(null)}
-                aria-label="Закрыть досье"
+                aria-label={t.closeDossier}
                 className="inline-flex items-center justify-center w-10 h-10 border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -245,7 +248,7 @@ export function SubfactionsSection() {
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <span className="archival-stamp">{activeDossier.classification}</span>
               <span className="text-xs font-mono text-[var(--ink-muted)]">
-                Штаб: {activeDossier.headquarters}
+                {t.hqLabel}: {activeDossier.headquarters}
               </span>
             </div>
 
@@ -263,7 +266,7 @@ export function SubfactionsSection() {
 
             <div className="py-5 border-t border-[var(--hairline)]">
               <div className="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-3">
-                Основные задачи
+                {t.tasksHeading}
               </div>
               <ol className="space-y-2.5 font-mono text-xs sm:text-[13px] leading-relaxed text-[var(--ink)]">
                 {activeDossier.tasks.map((task, index) => (
@@ -280,7 +283,7 @@ export function SubfactionsSection() {
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-5 border-t border-[var(--hairline)]">
               <div>
                 <dt className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-1">
-                  Линия подчинения
+                  {t.subordinationLabel}
                 </dt>
                 <dd className="text-xs sm:text-[13px] font-mono text-[var(--ink)]">
                   {activeDossier.subordination}
@@ -288,7 +291,7 @@ export function SubfactionsSection() {
               </div>
               <div>
                 <dt className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-1">
-                  Игровая площадка
+                  {t.platformLabel}
                 </dt>
                 <dd className="text-xs sm:text-[13px] font-mono text-[var(--ink)]">
                   {activeDossier.gamePlatform}
@@ -312,7 +315,7 @@ export function SubfactionsSection() {
                 onClick={() => setActiveDossier(null)}
                 className="min-h-[40px] px-5 py-2 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] cursor-pointer transition-colors"
               >
-                Закрыть досье
+                {t.closeDossier}
               </button>
             </div>
           </div>

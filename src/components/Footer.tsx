@@ -1,12 +1,15 @@
 import { ArrowUp, BookOpen, ExternalLink } from 'lucide-react';
 import { OFFICIAL_LINKS } from '../data/constitutionData';
+import type { Translations } from '../data/i18n';
 import { NsraEmblem } from './ArchivalGraphics';
 
 interface FooterProps {
   onOpenConstitution: () => void;
+  t: Translations['footer'];
+  navT: Translations['nav'];
 }
 
-export function Footer({ onOpenConstitution }: FooterProps) {
+export function Footer({ onOpenConstitution, t, navT }: FooterProps) {
   return (
     <footer className="border-t border-[var(--hairline)] bg-[var(--surface)] py-10">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-6">
@@ -15,38 +18,33 @@ export function Footer({ onOpenConstitution }: FooterProps) {
             <NsraEmblem className="w-9 h-9 text-[var(--ink)] shrink-0" />
             <div>
               <div className="font-display text-base font-semibold tracking-wider text-[var(--ink)]">
-                НСРА · Народная Социалистическая Республика Албания
+                {t.brandTitle}
               </div>
-              <div className="text-xs font-mono text-[var(--ink-muted)] mt-0.5">
-                Там, где чёрт сломает ногу — Албания найдёт дорогу!
-              </div>
+              <div className="text-xs font-mono text-[var(--ink-muted)] mt-0.5">{t.motto}</div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-mono text-[var(--ink-muted)]">
             <a href="#about" className="hover:text-[var(--ink)] transition-colors">
-              О фракции
+              {navT.about}
             </a>
             <a href="#ranks" className="hover:text-[var(--ink)] transition-colors">
-              Звания
-            </a>
-            <a href="#command" className="hover:text-[var(--ink)] transition-colors">
-              Высшие чины
+              {navT.ranks}
             </a>
             <a href="#subfactions" className="hover:text-[var(--ink)] transition-colors">
-              Саб-фракции
+              {navT.subfactions}
             </a>
             <a href="#battalions" className="hover:text-[var(--ink)] transition-colors">
-              Батальоны
+              {navT.battalions}
             </a>
             <a href="#deployment" className="hover:text-[var(--ink)] transition-colors">
-              Army Deployment
+              {navT.deployment}
             </a>
             <a
               href="#top"
               className="inline-flex items-center gap-1.5 text-[var(--ink)] hover:text-[var(--stamp)] transition-colors whitespace-nowrap"
             >
-              <span>Наверх</span>
+              <span>{t.backToTop}</span>
               <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
@@ -60,7 +58,7 @@ export function Footer({ onOpenConstitution }: FooterProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 hover:text-[var(--stamp)] transition-colors"
             >
-              <span>Discord НСРА</span>
+              <span>{t.discordNsra}</span>
               <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
             <a
@@ -69,7 +67,7 @@ export function Footer({ onOpenConstitution }: FooterProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 hover:text-[var(--stamp)] transition-colors"
             >
-              <span>Discord Советского Контингента</span>
+              <span>{t.discordSoviet}</span>
               <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
             <a
@@ -78,7 +76,7 @@ export function Footer({ onOpenConstitution }: FooterProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 hover:text-[var(--stamp)] transition-colors"
             >
-              <span>Discord ВМФ</span>
+              <span>{t.discordNavy}</span>
               <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
           </div>
@@ -89,7 +87,7 @@ export function Footer({ onOpenConstitution }: FooterProps) {
             className="inline-flex items-center gap-1.5 text-[var(--stamp)] hover:underline cursor-pointer whitespace-nowrap"
           >
             <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Конституция НСРА</span>
+            <span>{t.constitutionBtn}</span>
           </button>
         </div>
       </div>

@@ -7,6 +7,7 @@ import {
   type ArmyDeploymentRecord,
   type DeploymentType,
 } from '../data/factionData';
+import type { Translations } from '../data/i18n';
 import { ArchivalImage } from './ArchivalGraphics';
 
 type DeploymentFilter = 'all' | DeploymentType;
@@ -26,6 +27,7 @@ interface ArmyDeploymentSectionProps {
   onAddRecord: (created: ArmyDeploymentRecord) => void;
   onResetRecord: (id: string) => void;
   onDeleteRecord: (id: string) => void;
+  t: Translations['deployment'];
 }
 
 export function ArmyDeploymentSection({
@@ -34,6 +36,7 @@ export function ArmyDeploymentSection({
   onAddRecord,
   onResetRecord,
   onDeleteRecord,
+  t,
 }: ArmyDeploymentSectionProps) {
   const [filter, setFilter] = useState<DeploymentFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -175,11 +178,9 @@ export function ArmyDeploymentSection({
         {/* Section header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-[var(--hairline)]">
           <div>
-            <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">
-              Раздел 06 · Хроника операций и фракционных битв в Албании
-            </div>
+            <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">{t.kicker}</div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
-              06. Army Deployment
+              {t.title}
             </h2>
           </div>
 
@@ -189,7 +190,7 @@ export function ArmyDeploymentSection({
             className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 text-xs font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
           >
             <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Добавить сводку</span>
+            <span>{t.addBtn}</span>
           </button>
         </div>
 
@@ -207,27 +208,26 @@ export function ArmyDeploymentSection({
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
               <div className="text-xs font-mono text-[var(--stamp)] uppercase tracking-wider mb-2">
-                Журнал боевых действий · Албанский театр
+                {t.logKicker}
               </div>
               <h3 className="font-display text-2xl font-semibold text-[var(--ink)] mb-3">
-                Архив прошедших событий и развертываний
+                {t.logHeading}
               </h3>
               <p className="font-mono text-xs sm:text-[13.5px] leading-[1.72] text-[var(--ink-muted)] mb-5">
-                В этом разделе публикуются официальные сводки о прошедших в Албании
-                фракционных битвах, оборонительных развертываниях и крупных маневрах
-                АНА, Советского контингента и ВМФ. Вы можете открывать шаблоны и
-                заносить новые боевые отчеты локально в браузере.
+                {t.logText}
               </p>
             </div>
             <div className="pt-4 border-t border-[var(--hairline)] flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-[var(--ink-muted)] tabular-nums">
-              <span>Всего записей: {records.length}</span>
-              <span aria-hidden="true">·</span>
               <span>
-                Заполнено: {records.filter((r) => r.status === 'published').length}
+                {t.totalLabel}: {records.length}
               </span>
               <span aria-hidden="true">·</span>
               <span>
-                Шаблонов: {records.filter((r) => r.status === 'template').length}
+                {t.publishedLabel}: {records.filter((r) => r.status === 'published').length}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {t.templatesLabel}: {records.filter((r) => r.status === 'template').length}
               </span>
             </div>
           </div>
@@ -242,10 +242,10 @@ export function ArmyDeploymentSection({
           >
             {(
               [
-                { id: 'all', label: 'Все сводки' },
-                { id: 'battle', label: 'Фракционная битва' },
-                { id: 'deployment', label: 'Развертывание' },
-                { id: 'exercise', label: 'Учения и патруль' },
+                { id: 'all', label: t.filterAll },
+                { id: 'battle', label: t.filterBattle },
+                { id: 'deployment', label: t.filterDeployment },
+                { id: 'exercise', label: t.filterExercise },
               ] as const
             ).map((tab) => {
               const active = filter === tab.id;
@@ -277,8 +277,8 @@ export function ArmyDeploymentSection({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Поиск по сводкам и сектору..."
-              aria-label="Поиск по сводкам и сектору"
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
               className="w-full min-h-[40px] pl-9 pr-3 py-2 text-xs font-mono bg-[var(--surface)] border border-[var(--hairline)] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--stamp)]"
             />
           </div>
@@ -288,7 +288,7 @@ export function ArmyDeploymentSection({
         <div className="border border-[var(--hairline)] bg-[var(--surface)] divide-y divide-[var(--hairline)]">
           {filteredRecords.length === 0 ? (
             <div className="p-10 text-center font-mono text-sm text-[var(--ink-muted)]">
-              Подходящих сводок не найдено.{' '}
+              {t.emptyText}{' '}
               <button
                 type="button"
                 onClick={() => {
@@ -297,7 +297,7 @@ export function ArmyDeploymentSection({
                 }}
                 className="underline text-[var(--stamp)] cursor-pointer ml-1"
               >
-                Показать все
+                {t.showAllBtn}
               </button>
             </div>
           ) : (
@@ -326,12 +326,12 @@ export function ArmyDeploymentSection({
                   </p>
 
                   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--ink)]">
-                    <span className="text-[var(--ink-muted)]">Силы:</span>
+                    <span className="text-[var(--ink-muted)]">{t.unitsLabel}</span>
                     <span>{rec.units.join(' · ')}</span>
                     <span aria-hidden="true" className="text-[var(--ink-muted)]">
                       /
                     </span>
-                    <span className="text-[var(--ink-muted)]">Итог:</span>
+                    <span className="text-[var(--ink-muted)]">{t.outcomeLabel}</span>
                     <span>{rec.outcome}</span>
                   </div>
                 </div>
@@ -339,10 +339,10 @@ export function ArmyDeploymentSection({
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   {rec.status === 'published' ? (
                     <span className="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 border border-[var(--hairline-strong)] text-[var(--ink)] whitespace-nowrap">
-                      Отчет заполнен
+                      {t.statusPublished}
                     </span>
                   ) : (
-                    <span className="archival-stamp">Шаблон сводки</span>
+                    <span className="archival-stamp">{t.statusTemplate}</span>
                   )}
 
                   <button
@@ -351,7 +351,7 @@ export function ArmyDeploymentSection({
                     className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--canvas)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
                   >
                     <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Открыть сводку</span>
+                    <span>{t.openReportBtn}</span>
                   </button>
                 </div>
               </article>

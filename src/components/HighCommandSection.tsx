@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Pencil, Plus, RotateCcw, Trash2, Users, X } from 'lucide-react';
 import { INITIAL_HIGH_COMMAND_CARDS, type HighCommandCard } from '../data/factionData';
+import type { Translations } from '../data/i18n';
 import { NsraEmblem } from './ArchivalGraphics';
 
 interface HighCommandSectionProps {
@@ -12,6 +13,7 @@ interface HighCommandSectionProps {
   onDeleteCard: (id: string) => void;
   onAddCcMember: (name: string) => void;
   onRemoveCcMember: (index: number) => void;
+  t: Translations['command'];
 }
 
 export function HighCommandSection({
@@ -23,6 +25,7 @@ export function HighCommandSection({
   onDeleteCard,
   onAddCcMember,
   onRemoveCcMember,
+  t,
 }: HighCommandSectionProps) {
   const [editingCard, setEditingCard] = useState<HighCommandCard | null>(null);
   const [office, setOffice] = useState('');
@@ -114,17 +117,15 @@ export function HighCommandSection({
         {/* Section header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[var(--hairline)]">
           <div>
-            <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">
-              Раздел 03 · Совет министров, высшие посты и Центральный комитет
-            </div>
+            <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">{t.kicker}</div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
-              03. Высшие чины и ЦК
+              {t.title}
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
             <span className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
-              Назначено {assignedCount} из {cards.length} постов
+              {t.assignedCounter(assignedCount, cards.length)}
             </span>
             <button
               type="button"
@@ -132,19 +133,24 @@ export function HighCommandSection({
               className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
             >
               <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Добавить должность</span>
+              <span>{t.addOffice}</span>
             </button>
           </div>
         </div>
 
-        {/* 3x2 Ministries & High Leadership Cards */}
+        {/* High Leadership Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
           {cards.map((card) => {
             const isAssigned = card.status === 'assigned';
+            const isGenSec = card.id === 'hc-gensec';
             return (
               <article
                 key={card.id}
-                className="border border-[var(--hairline)] bg-[var(--surface)] p-6 flex flex-col justify-between transition-colors duration-150 hover:border-[var(--hairline-strong)]"
+                className={`border bg-[var(--surface)] p-6 flex flex-col justify-between transition-colors duration-150 ${
+                  isGenSec
+                    ? 'border-[var(--stamp)]'
+                    : 'border-[var(--hairline)] hover:border-[var(--hairline-strong)]'
+                }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-[var(--hairline)]">
@@ -165,7 +171,7 @@ export function HighCommandSection({
                   <dl className="space-y-3 mb-5 text-xs font-mono">
                     <div>
                       <dt className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] mb-1">
-                        Позывной / Ник
+                        {t.holderLabel}
                       </dt>
                       <dd
                         className={
@@ -174,20 +180,20 @@ export function HighCommandSection({
                             : 'text-xs text-[var(--ink-muted)] border border-dashed border-[var(--hairline-strong)] px-2.5 py-1.5 bg-[var(--canvas)]'
                         }
                       >
-                        {isAssigned ? card.holderName : 'Зарезервировано под заполнение'}
+                        {isAssigned ? card.holderName : t.vacantSlot}
                       </dd>
                     </div>
 
                     <div>
                       <dt className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] mb-0.5">
-                        Статус / Звание
+                        {t.rankLabel}
                       </dt>
                       <dd className="text-[var(--ink)]">{card.rankTitle}</dd>
                     </div>
 
                     <div>
                       <dt className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] mb-0.5">
-                        Полномочия
+                        {t.respLabel}
                       </dt>
                       <dd className="text-[var(--ink-muted)] leading-relaxed">
                         {card.responsibilities}
@@ -199,10 +205,10 @@ export function HighCommandSection({
                 <div className="pt-4 border-t border-[var(--hairline)] flex items-center justify-between gap-3">
                   {isAssigned ? (
                     <span className="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 border border-[var(--hairline-strong)] text-[var(--ink)] whitespace-nowrap">
-                      Назначено
+                      {t.statusAssigned}
                     </span>
                   ) : (
-                    <span className="archival-stamp">Ожидает данных</span>
+                    <span className="archival-stamp">{t.statusVacant}</span>
                   )}
 
                   <button
@@ -211,7 +217,7 @@ export function HighCommandSection({
                     className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--canvas)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
                   >
                     <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{isAssigned ? 'Изменить' : 'Заполнить'}</span>
+                    <span>{isAssigned ? t.editBtn : t.fillBtn}</span>
                   </button>
                 </div>
               </article>
@@ -224,18 +230,16 @@ export function HighCommandSection({
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 mb-6 border-b border-[var(--hairline)]">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-3 mb-2">
-                <span className="archival-stamp">Высший коллегиальный орган</span>
+                <span className="archival-stamp">{t.ccStamp}</span>
                 <span className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
-                  Состав ЦК: {ccMembers.length} записей
+                  {t.ccCountLabel}: {ccMembers.length}
                 </span>
               </div>
               <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink)] mt-2">
-                Центральный комитет НСРА (ЦК)
+                {t.ccTitle}
               </h3>
               <p className="font-mono text-xs sm:text-[14px] leading-[1.7] text-[var(--ink)] mt-2.5">
-                Основное назначение ЦК: принятие ключевых стратегических, кадровых и
-                политических решений для фракции, утверждение поправок в Конституцию и
-                рассмотрение апелляций.
+                {t.ccPurpose}
               </p>
             </div>
 
@@ -247,16 +251,16 @@ export function HighCommandSection({
                 type="text"
                 value={newCcMember}
                 onChange={(e) => setNewCcMember(e.target.value)}
-                placeholder="Ник / позывной члена ЦК..."
-                aria-label="Добавить ник члена ЦК"
-                className="min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--canvas)] border border-[var(--hairline-strong)] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--stamp)] sm:w-60"
+                placeholder={t.ccPlaceholder}
+                aria-label={t.ccPlaceholder}
+                className="min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--canvas)] border border-[var(--hairline-strong)] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--stamp)] sm:w-56"
               />
               <button
                 type="submit"
                 className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 text-xs font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Добавить в ЦК</span>
+                <span>{t.ccAddBtn}</span>
               </button>
             </form>
           </div>
@@ -268,12 +272,10 @@ export function HighCommandSection({
                 aria-hidden="true"
               />
               <div className="font-mono text-xs sm:text-sm text-[var(--ink)] mb-1">
-                Список членов Центрального комитета подготовлен к заполнению
+                {t.ccEmptyTitle}
               </div>
               <p className="font-mono text-xs text-[var(--ink-muted)] max-w-xl mx-auto">
-                Здесь будут размещены ники всех членов ЦК НСРА. Вы можете добавить их
-                сейчас через форму выше (сохраняется локально) или заполнить единым
-                списком позже.
+                {t.ccEmptyText}
               </p>
             </div>
           ) : (
@@ -292,7 +294,7 @@ export function HighCommandSection({
                   <button
                     type="button"
                     onClick={() => onRemoveCcMember(index)}
-                    aria-label={`Удалить ${member} из списка ЦК`}
+                    aria-label={`${t.deleteBtn} ${member}`}
                     className="text-[var(--ink-muted)] hover:text-[var(--stamp)] cursor-pointer shrink-0 p-1"
                   >
                     <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -326,13 +328,13 @@ export function HighCommandSection({
                   id="hc-modal-title"
                   className="font-display text-2xl font-semibold text-[var(--ink)]"
                 >
-                  Карточка высшего чина
+                  {t.modalTitle}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingCard(null)}
-                aria-label="Закрыть окно редактирования"
+                aria-label={t.cancelBtn}
                 className="inline-flex items-center justify-center w-10 h-10 border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -351,7 +353,7 @@ export function HighCommandSection({
                   htmlFor="hc-office"
                   className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                 >
-                  Наименование должности
+                  Должность / Office
                 </label>
                 <input
                   id="hc-office"
@@ -369,15 +371,14 @@ export function HighCommandSection({
                     htmlFor="hc-holder"
                     className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                   >
-                    Позывной / Ник (Roblox)
+                    {t.holderLabel}
                   </label>
                   <input
                     id="hc-holder"
                     type="text"
                     value={holderName}
                     onChange={(e) => setHolderName(e.target.value)}
-                    placeholder="Оставьте пустым, если вакантно"
-                    className="w-full min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--stamp)]"
+                    className="w-full min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--ink)] focus:outline-none focus:border-[var(--stamp)]"
                   />
                 </div>
 
@@ -386,15 +387,14 @@ export function HighCommandSection({
                     htmlFor="hc-rank"
                     className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                   >
-                    Статус / Звание
+                    {t.rankLabel}
                   </label>
                   <input
                     id="hc-rank"
                     type="text"
                     value={rankTitle}
                     onChange={(e) => setRankTitle(e.target.value)}
-                    placeholder="Например: Генерал Армии"
-                    className="w-full min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--stamp)]"
+                    className="w-full min-h-[40px] px-3 py-2 text-xs font-mono bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--ink)] focus:outline-none focus:border-[var(--stamp)]"
                   />
                 </div>
               </div>
@@ -405,7 +405,7 @@ export function HighCommandSection({
                     htmlFor="hc-dept"
                     className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                   >
-                    Ведомство / Министерство
+                    Ведомство / Department
                   </label>
                   <input
                     id="hc-dept"
@@ -421,7 +421,7 @@ export function HighCommandSection({
                     htmlFor="hc-clearance"
                     className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                   >
-                    Уровень допуска
+                    Гриф / Clearance
                   </label>
                   <input
                     id="hc-clearance"
@@ -438,7 +438,7 @@ export function HighCommandSection({
                   htmlFor="hc-resp"
                   className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                 >
-                  Полномочия и задачи должности
+                  {t.respLabel}
                 </label>
                 <textarea
                   id="hc-resp"
@@ -454,7 +454,7 @@ export function HighCommandSection({
                   htmlFor="hc-notes"
                   className="block text-xs font-mono text-[var(--ink-muted)] mb-1.5"
                 >
-                  Заметки
+                  Заметки / Notes
                 </label>
                 <input
                   id="hc-notes"
@@ -471,14 +471,14 @@ export function HighCommandSection({
                     type="submit"
                     className="min-h-[40px] px-5 py-2 text-xs font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors cursor-pointer"
                   >
-                    Сохранить карточку
+                    {t.saveBtn}
                   </button>
                   <button
                     type="button"
                     onClick={() => setEditingCard(null)}
                     className="min-h-[40px] px-4 py-2 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer"
                   >
-                    Отмена
+                    {t.cancelBtn}
                   </button>
                 </div>
 
@@ -493,7 +493,7 @@ export function HighCommandSection({
                       className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--ink-muted)] hover:text-[var(--stamp)] cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Сбросить</span>
+                      <span>{t.resetBtn}</span>
                     </button>
                   ) : (
                     <button
@@ -505,7 +505,7 @@ export function HighCommandSection({
                       className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--stamp)] hover:underline cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Удалить</span>
+                      <span>{t.deleteBtn}</span>
                     </button>
                   )}
                 </div>

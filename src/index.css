@@ -84,6 +84,10 @@ body {
   filter: grayscale(100%) contrast(1.08) brightness(0.9);
 }
 
+.archival-vignette {
+  background: radial-gradient(ellipse at center, transparent 36%, rgba(0, 0, 0, 0.78) 100%);
+}
+
 /* Optical compensation for light text on dark background */
 .dark p,
 .dark li,

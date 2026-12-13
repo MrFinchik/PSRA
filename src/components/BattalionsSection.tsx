@@ -1,9 +1,6 @@
 import { useMemo, useState } from 'react';
-import {
-  BATTALIONS,
-  BATTALION_CATEGORY_LABELS,
-  type BattalionCategory,
-} from '../data/factionData';
+import { BATTALIONS, type BattalionCategory } from '../data/factionData';
+import type { Translations } from '../data/i18n';
 
 const CATEGORY_ORDER: BattalionCategory[] = [
   'all',
@@ -12,7 +9,11 @@ const CATEGORY_ORDER: BattalionCategory[] = [
   'training_penal',
 ];
 
-export function BattalionsSection() {
+interface BattalionsSectionProps {
+  t: Translations['battalions'];
+}
+
+export function BattalionsSection({ t }: BattalionsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<BattalionCategory>('all');
 
   const filtered = useMemo(() => {
@@ -26,16 +27,14 @@ export function BattalionsSection() {
         {/* Section header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[var(--hairline)]">
           <div>
-            <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">
-              Раздел 05 · Боевые части, спецотряд МВД, учебные и исправительные учреждения
-            </div>
+            <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">{t.kicker}</div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
-              05. Батальоны и спецподразделения
+              {t.title}
             </h2>
           </div>
 
           <div className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
-            Показано {filtered.length} из {BATTALIONS.length} подразделений
+            {t.shownLabel(filtered.length, BATTALIONS.length)}
           </div>
         </div>
 
@@ -61,7 +60,7 @@ export function BattalionsSection() {
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                   }`}
                 >
-                  {BATTALION_CATEGORY_LABELS[category]}
+                  {t.categories[category]}
                 </button>
               );
             })}
@@ -102,7 +101,7 @@ export function BattalionsSection() {
 
                   {unit.commander && (
                     <div className="mb-4 text-xs font-mono text-[var(--ink)] border-t border-b border-[var(--hairline)] py-2.5">
-                      <span className="text-[var(--ink-muted)]">Командир подразделения: </span>
+                      <span className="text-[var(--ink-muted)]">{t.commanderLabel} </span>
                       <span className="font-semibold text-[var(--stamp)]">{unit.commander}</span>
                     </div>
                   )}
@@ -113,7 +112,7 @@ export function BattalionsSection() {
 
                   <div className="pt-4 border-t border-[var(--hairline)] mb-5">
                     <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-2.5">
-                      Основные задачи
+                      {t.tasksHeading}
                     </div>
                     <ol className="space-y-2 font-mono text-xs sm:text-[13px] text-[var(--ink-muted)] leading-relaxed">
                       {unit.tasks.map((task, idx) => (

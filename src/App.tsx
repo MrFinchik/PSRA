@@ -10,15 +10,18 @@ import { HighCommandSection } from './components/HighCommandSection';
 import { RanksSection } from './components/RanksSection';
 import { SubfactionsSection } from './components/SubfactionsSection';
 import {
+  INITIAL_CC_MEMBERS,
   INITIAL_DEPLOYMENTS,
   INITIAL_HIGH_COMMAND_CARDS,
   type ArmyDeploymentRecord,
   type HighCommandCard,
 } from './data/factionData';
+import { TRANSLATIONS, type Language } from './data/i18n';
 
 const THEME_STORAGE_KEY = 'nsra-theme-mode';
-const HIGH_COMMAND_STORAGE_KEY = 'nsra-high-command-v2';
-const CC_MEMBERS_STORAGE_KEY = 'nsra-cc-members-v1';
+const LANGUAGE_STORAGE_KEY = 'nsra-language';
+const HIGH_COMMAND_STORAGE_KEY = 'nsra-high-command-v3';
+const CC_MEMBERS_STORAGE_KEY = 'nsra-cc-members-v2';
 const DEPLOYMENT_STORAGE_KEY = 'nsra-deployments-v2';
 
 function getInitialThemeMode(): ThemeMode {
@@ -31,6 +34,18 @@ function getInitialThemeMode(): ThemeMode {
     // Ignore storage restrictions
   }
   return 'system';
+}
+
+function getInitialLanguage(): Language {
+  try {
+    const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (saved === 'ru' || saved === 'en' || saved === 'ua') {
+      return saved;
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+  return 'ru';
 }
 
 function loadArrayFromStorage<T>(key: string, fallback: T[]): T[] {
@@ -49,6 +64,7 @@ function loadArrayFromStorage<T>(key: string, fallback: T[]): T[] {
 
 export default function App() {
   const [themeMode, setThemeMode] = useState<ThemeMode>(getInitialThemeMode);
+  const [language, setLanguage] = useState<Language>(getInitialLanguage);
   const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -62,13 +78,15 @@ export default function App() {
   });
 
   const [ccMembers, setCcMembers] = useState<string[]>(() =>
-    loadArrayFromStorage<string>(CC_MEMBERS_STORAGE_KEY, [])
+    loadArrayFromStorage<string>(CC_MEMBERS_STORAGE_KEY, INITIAL_CC_MEMBERS)
   );
 
   const [deployments, setDeployments] = useState<ArmyDeploymentRecord[]>(() => {
     const loaded = loadArrayFromStorage(DEPLOYMENT_STORAGE_KEY, INITIAL_DEPLOYMENTS);
     return loaded.length > 0 ? loaded : INITIAL_DEPLOYMENTS;
   });
+
+  const t = TRANSLATIONS[language];
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -91,6 +109,15 @@ export default function App() {
       // Ignore storage errors
     }
   }, [themeMode, resolvedTheme]);
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'ua' ? 'uk' : language;
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [language]);
 
   useEffect(() => {
     try {
@@ -162,16 +189,19 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--canvas)] text-[var(--ink)] archive-grain">
-      <Header resolvedTheme={resolvedTheme} onToggleTheme={handleToggleTheme} />
+      <Header resolvedTheme={resolvedTheme} onToggleTheme={handleToggleTheme} t={t.nav} />
 
       <main className="flex-1">
         <HeroSection
+          language={language}
+          onChangeLanguage={setLanguage}
           themeMode={themeMode}
           onChangeThemeMode={setThemeMode}
           onOpenConstitution={() => setConstitutionOpen(true)}
+          t={t.hero}
         />
-        <AboutSection onOpenConstitution={() => setConstitutionOpen(true)} />
-        <RanksSection />
+        <AboutSection onOpenConstitution={() => setConstitutionOpen(true)} t={t.about} />
+        <RanksSection t={t.ranks} />
         <HighCommandSection
           cards={highCommandCards}
           ccMembers={ccMembers}
@@ -181,23 +211,26 @@ export default function App() {
           onDeleteCard={handleDeleteHighCommand}
           onAddCcMember={handleAddCcMember}
           onRemoveCcMember={handleRemoveCcMember}
+          t={t.command}
         />
-        <SubfactionsSection />
-        <BattalionsSection />
+        <SubfactionsSection t={t.subfactions} />
+        <BattalionsSection t={t.battalions} />
         <ArmyDeploymentSection
           records={deployments}
           onSaveRecord={handleSaveDeployment}
           onAddRecord={handleAddDeployment}
           onResetRecord={handleResetDeployment}
           onDeleteRecord={handleDeleteDeployment}
+          t={t.deployment}
         />
       </main>
 
-      <Footer onOpenConstitution={() => setConstitutionOpen(true)} />
+      <Footer onOpenConstitution={() => setConstitutionOpen(true)} t={t.footer} navT={t.nav} />
 
       <ConstitutionModal
         isOpen={constitutionOpen}
         onClose={() => setConstitutionOpen(false)}
+        t={t.constitution}
       />
     </div>
   );

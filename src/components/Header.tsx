@@ -1,23 +1,25 @@
 import { useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
+import type { Translations } from '../data/i18n';
 
 export type ThemeMode = 'system' | 'dark' | 'light';
 
 interface HeaderProps {
   resolvedTheme: 'dark' | 'light';
   onToggleTheme: () => void;
+  t: Translations['nav'];
 }
 
-const NAV_LINKS = [
-  { href: '#about', label: 'О фракции' },
-  { href: '#ranks', label: 'Звания и ЦК' },
-  { href: '#subfactions', label: 'Саб-фракции' },
-  { href: '#battalions', label: 'Батальоны' },
-  { href: '#deployment', label: 'Army Deployment' },
-];
-
-export function Header({ resolvedTheme, onToggleTheme }: HeaderProps) {
+export function Header({ resolvedTheme, onToggleTheme, t }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = [
+    { href: '#about', label: t.about },
+    { href: '#ranks', label: t.ranks },
+    { href: '#subfactions', label: t.subfactions },
+    { href: '#battalions', label: t.battalions },
+    { href: '#deployment', label: t.deployment },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--hairline)] bg-[var(--canvas)]/95 backdrop-blur-xs">
@@ -30,12 +32,12 @@ export function Header({ resolvedTheme, onToggleTheme }: HeaderProps) {
           НСРА
         </a>
 
-        {/* Zone 2: 4 clean single-line text links */}
+        {/* Zone 2: 5 clean single-line text links */}
         <nav
-          aria-label="Основная навигация"
+          aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-mono text-[var(--ink-muted)]"
         >
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -46,27 +48,22 @@ export function Header({ resolvedTheme, onToggleTheme }: HeaderProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Single primary action (Theme Switcher) + mobile menu toggle on small screens */}
+        {/* Zone 3: Single primary action (Theme Switcher) + mobile menu toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={
-              resolvedTheme === 'dark'
-                ? 'Переключить на светлую архивную тему'
-                : 'Переключить на темную тему бункера'
-            }
             className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
           >
             {resolvedTheme === 'dark' ? (
               <>
                 <Sun className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Светлая тема</span>
+                <span>{t.lightTheme}</span>
               </>
             ) : (
               <>
                 <Moon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Тёмная тема</span>
+                <span>{t.darkTheme}</span>
               </>
             )}
           </button>
@@ -75,7 +72,7 @@ export function Header({ resolvedTheme, onToggleTheme }: HeaderProps) {
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-expanded={mobileMenuOpen}
-            aria-label="Открыть меню разделов"
+            aria-label={t.menuLabel}
             className="md:hidden inline-flex items-center justify-center w-10 h-10 border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
           >
             {mobileMenuOpen ? (
@@ -87,13 +84,12 @@ export function Header({ resolvedTheme, onToggleTheme }: HeaderProps) {
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
       {mobileMenuOpen && (
         <nav
-          aria-label="Мобильная навигация"
+          aria-label="Mobile navigation"
           className="md:hidden border-t border-[var(--hairline)] bg-[var(--surface)] px-6 py-4 flex flex-col gap-1"
         >
-          {NAV_LINKS.map((link, idx) => (
+          {navLinks.map((link, idx) => (
             <a
               key={link.href}
               href={link.href}

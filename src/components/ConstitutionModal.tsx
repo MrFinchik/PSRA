@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUp, Search, X } from 'lucide-react';
 import { CONSTITUTION_CHAPTERS } from '../data/constitutionData';
+import type { Translations } from '../data/i18n';
 import { NsraEmblem } from './ArchivalGraphics';
 
 interface ConstitutionModalProps {
   isOpen: boolean;
   onClose: () => void;
+  t: Translations['constitution'];
 }
 
-export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
+export function ConstitutionModal({ isOpen, onClose, t }: ConstitutionModalProps) {
   const [selectedChapterId, setSelectedChapterId] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -78,13 +80,13 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
               <NsraEmblem className="w-10 h-10 text-[var(--ink)] shrink-0 hidden sm:block" />
               <div>
                 <div className="text-xs font-mono text-[var(--stamp)] uppercase tracking-wider mb-1">
-                  Официальный свод правил · 7 глав
+                  {t.kicker}
                 </div>
                 <h2
                   id="constitution-modal-title"
                   className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink)] leading-tight"
                 >
-                  Конституция Народной Социалистической Республики Албания
+                  {t.title}
                 </h2>
               </div>
             </div>
@@ -92,7 +94,7 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Закрыть Конституцию НСРА"
+              aria-label={t.closeBtn}
               className="inline-flex items-center justify-center w-10 h-10 border border-[var(--hairline-strong)] bg-[var(--canvas)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] shrink-0 cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
@@ -111,7 +113,7 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
                     : 'bg-[var(--canvas)] text-[var(--ink-muted)] border-[var(--hairline)] hover:text-[var(--ink)]'
                 }`}
               >
-                Все главы
+                {t.allChapters}
               </button>
               {CONSTITUTION_CHAPTERS.map((ch, idx) => (
                 <button
@@ -127,7 +129,7 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
                       : 'bg-[var(--canvas)] text-[var(--ink-muted)] border-[var(--hairline)] hover:text-[var(--ink)]'
                   }`}
                 >
-                  Гл. {idx + 1}
+                  {t.chapterShort} {idx + 1}
                 </button>
               ))}
             </div>
@@ -141,8 +143,8 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Поиск по статьям (напр. 7.1.5)..."
-                aria-label="Поиск по Конституции НСРА"
+                placeholder={t.searchPlaceholder}
+                aria-label={t.searchPlaceholder}
                 className="w-full min-h-[36px] pl-8 pr-3 py-1.5 text-xs font-mono bg-[var(--canvas)] border border-[var(--hairline-strong)] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--stamp)]"
               />
             </div>
@@ -158,7 +160,7 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
           {selectedChapterId === 'all' && !searchQuery.trim() && (
             <div className="border border-[var(--hairline)] bg-[var(--surface)] p-5">
               <div className="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-3">
-                Оглавление
+                {t.tocTitle}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {CONSTITUTION_CHAPTERS.map((ch, idx) => (
@@ -183,7 +185,7 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
 
           {filteredChapters.length === 0 ? (
             <div className="py-12 text-center font-mono text-sm text-[var(--ink-muted)]">
-              По запросу «{searchQuery}» статей не найдено.{' '}
+              {t.emptyPrefix}{' '}
               <button
                 type="button"
                 onClick={() => {
@@ -192,7 +194,7 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
                 }}
                 className="underline text-[var(--stamp)] cursor-pointer ml-1"
               >
-                Показать всю Конституцию
+                {t.showAllBtn}
               </button>
             </div>
           ) : (
@@ -256,7 +258,7 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
             className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--ink)] hover:text-[var(--stamp)] cursor-pointer"
           >
             <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>К оглавлению</span>
+            <span>{t.backToToc}</span>
           </button>
 
           <button
@@ -264,7 +266,7 @@ export function ConstitutionModal({ isOpen, onClose }: ConstitutionModalProps) {
             onClick={onClose}
             className="min-h-[36px] px-4 py-1.5 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--canvas)] text-[var(--ink)] hover:border-[var(--stamp)] cursor-pointer"
           >
-            Закрыть
+            {t.closeBtn}
           </button>
         </div>
       </div>
