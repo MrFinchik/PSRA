@@ -1,4 +1,5 @@
 export type Language = 'ru' | 'en' | 'ua';
+export type UiStyle = 'archive' | 'windows' | 'modern';
 
 export interface Translations {
   nav: {
@@ -6,10 +7,23 @@ export interface Translations {
     ranks: string;
     subfactions: string;
     battalions: string;
-    deployment: string;
-    lightTheme: string;
-    darkTheme: string;
+    battles: string;
+    warMap: string;
+    settingsBtn: string;
     menuLabel: string;
+  };
+  settings: {
+    title: string;
+    languageLabel: string;
+    themeLabel: string;
+    themeAuto: string;
+    themeLight: string;
+    themeDark: string;
+    styleLabel: string;
+    styleArchive: string;
+    styleWindows: string;
+    styleModern: string;
+    closeBtn: string;
   };
   hero: {
     title: string;
@@ -20,12 +34,6 @@ export interface Translations {
     emblemHint: string;
     emblemRevealCaption: string;
     emblemCountdownUnit: string;
-    settingsLabel: string;
-    languageLabel: string;
-    themeLabel: string;
-    themeAuto: string;
-    themeLight: string;
-    themeDark: string;
   };
   about: {
     kicker: string;
@@ -57,6 +65,9 @@ export interface Translations {
     kicker: string;
     title: string;
     toCommandLink: string;
+    expandBtn: string;
+    collapseBtn: string;
+    collapsedHint: string;
     armyTab: string;
     navyTab: string;
     sortAsc: string;
@@ -79,28 +90,16 @@ export interface Translations {
     kicker: string;
     title: string;
     assignedCounter: (assigned: number, total: number) => string;
-    addOffice: string;
     holderLabel: string;
     vacantSlot: string;
     rankLabel: string;
     respLabel: string;
     statusAssigned: string;
     statusVacant: string;
-    editBtn: string;
-    fillBtn: string;
     ccStamp: string;
     ccCountLabel: string;
     ccTitle: string;
     ccPurpose: string;
-    ccPlaceholder: string;
-    ccAddBtn: string;
-    ccEmptyTitle: string;
-    ccEmptyText: string;
-    modalTitle: string;
-    saveBtn: string;
-    cancelBtn: string;
-    resetBtn: string;
-    deleteBtn: string;
   };
   subfactions: {
     kicker: string;
@@ -118,37 +117,68 @@ export interface Translations {
     tasksHeading: string;
     subordinationLabel: string;
     archiveNotePrefix: string;
+    highlightsHeading: string;
   };
   battalions: {
     kicker: string;
     title: string;
     shownLabel: (shown: number, total: number) => string;
     commanderLabel: string;
+    primaryTaskLabel: string;
     tasksHeading: string;
     categories: Record<'all' | 'combat' | 'special' | 'training_penal', string>;
   };
-  deployment: {
+  battles: {
     kicker: string;
     title: string;
-    addBtn: string;
     logKicker: string;
     logHeading: string;
     logText: string;
     totalLabel: string;
-    publishedLabel: string;
-    templatesLabel: string;
+    sectorSummaryLabel: string;
     filterAll: string;
-    filterBattle: string;
-    filterDeployment: string;
-    filterExercise: string;
+    filterDefense: string;
+    filterOffensive: string;
+    filterJoint: string;
     searchPlaceholder: string;
     unitsLabel: string;
     outcomeLabel: string;
-    statusPublished: string;
-    statusTemplate: string;
     openReportBtn: string;
+    closeBtn: string;
+    copyBtn: string;
+    copiedBtn: string;
+    locationLabel: string;
+    forcesLabel: string;
+    resultLabel: string;
     emptyText: string;
     showAllBtn: string;
+  };
+  warMap: {
+    kicker: string;
+    title: string;
+    fw2Tab: string;
+    fw3Tab: string;
+    zoomIn: string;
+    zoomOut: string;
+    resetView: string;
+    fullscreen: string;
+    exitFullscreen: string;
+    showMarkers: string;
+    hideMarkers: string;
+    focusAll: string;
+    focusBalkans: string;
+    focusCentral: string;
+    dragHint: string;
+    legendTitle: string;
+    fw2Subtitle: string;
+    fw3Subtitle: string;
+    fw3NoticeTitle: string;
+    fw3NoticeText: string;
+    sectorLabel: string;
+    statusLabel: string;
+    forcesLabel: string;
+    closeDossier: string;
+    coordsLabel: string;
   };
   footer: {
     brandTitle: string;
@@ -180,10 +210,23 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ranks: 'Звания и ЦК',
       subfactions: 'Саб-фракции',
       battalions: 'Батальоны',
-      deployment: 'Army Deployment',
-      lightTheme: 'Светлая тема',
-      darkTheme: 'Тёмная тема',
+      battles: 'Ключевые битвы',
+      warMap: 'Карта войн',
+      settingsBtn: 'Настройки сайта',
       menuLabel: 'Открыть меню разделов',
+    },
+    settings: {
+      title: 'Настройки сайта',
+      languageLabel: 'Язык интерфейса',
+      themeLabel: 'Оформление темы',
+      themeAuto: 'Авто',
+      themeLight: 'Светлая',
+      themeDark: 'Тёмная',
+      styleLabel: 'Стиль интерфейса',
+      styleArchive: 'Архив СССР',
+      styleWindows: 'Windows 95/98',
+      styleModern: 'Современный',
+      closeBtn: 'Закрыть настройки',
     },
     hero: {
       title: 'Народная Социалистическая Республика Албания',
@@ -195,12 +238,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       emblemHint: 'Нажмите на герб НСРА',
       emblemRevealCaption: 'Секретный снимок · Возврат через',
       emblemCountdownUnit: 'с',
-      settingsLabel: 'Настройки сайта',
-      languageLabel: 'Язык интерфейса',
-      themeLabel: 'Оформление темы',
-      themeAuto: 'Авто',
-      themeLight: 'Светлая',
-      themeDark: 'Тёмная',
     },
     about: {
       kicker: 'Раздел 01 · Информация и гид для новобранцев',
@@ -244,6 +281,9 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'Раздел 02 · Сухопутные силы АНА и Звания Флота (ВМФ АНА)',
       title: '02. Звания фракции',
       toCommandLink: 'К высшим чинам и ЦК',
+      expandBtn: 'Развернуть звания',
+      collapseBtn: 'Свернуть звания',
+      collapsedHint: 'Список званий АНА (21) и ВМФ АНА (17) свёрнут для компактности',
       armyTab: 'Сухопутные силы (АНА)',
       navyTab: 'Звания Флота (ВМФ АНА)',
       sortAsc: 'От низших к высшим',
@@ -280,29 +320,17 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'Раздел 03 · Высшее руководство, министерства и Центральный комитет',
       title: '03. Высшие чины и ЦК',
       assignedCounter: (assigned, total) => `Назначено ${assigned} из ${total} постов`,
-      addOffice: 'Добавить должность',
       holderLabel: 'Позывной / Ник',
-      vacantSlot: 'Зарезервировано под заполнение',
+      vacantSlot: 'Вакантный пост',
       rankLabel: 'Статус / Пост',
       respLabel: 'Полномочия',
       statusAssigned: 'Назначено',
-      statusVacant: 'Ожидает данных',
-      editBtn: 'Изменить',
-      fillBtn: 'Заполнить',
+      statusVacant: 'Вакантно',
       ccStamp: 'Высший коллегиальный орган',
       ccCountLabel: 'Членов ЦК',
       ccTitle: 'Центральный комитет НСРА (ЦК)',
       ccPurpose:
         'Основное назначение ЦК: принятие решений для фракции, определение стратегического курса, кадровых назначений и поправок в Конституцию.',
-      ccPlaceholder: 'Ник / позывной члена ЦК...',
-      ccAddBtn: 'Добавить в ЦК',
-      ccEmptyTitle: 'Список членов ЦК пуст',
-      ccEmptyText: 'Добавьте ники членов Центрального комитета через форму выше.',
-      modalTitle: 'Карточка высшего чина',
-      saveBtn: 'Сохранить карточку',
-      cancelBtn: 'Отмена',
-      resetBtn: 'Сбросить',
-      deleteBtn: 'Удалить',
     },
     subfactions: {
       kicker: 'Раздел 04 · Основная армия и приданные саб-фракции',
@@ -311,52 +339,84 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       mainUnitHeading: 'Основная боевая единица фракции',
       mainUnitSub: 'Не является саб-фракцией · Базовый состав НСРА',
       platformLabel: 'Игровая площадка',
-      hqLabel: 'Штаб',
+      hqLabel: 'Штаб / Дислокация',
       openAnaDossier: 'Досье АНА',
       subfactionsHeading: 'Официальные саб-фракции НСРА',
-      subfactionsSub: 'Подробные описания будут дополнены позже',
+      subfactionsSub: 'Союзные и флотские формирования в составе НСРА',
       openDossier: 'Открыть досье',
       closeDossier: 'Закрыть досье',
       tasksHeading: 'Основные задачи',
       subordinationLabel: 'Линия подчинения',
-      archiveNotePrefix: 'Пометка архива:',
+      archiveNotePrefix: 'Основная задача:',
+      highlightsHeading: 'Особенности и боевой состав',
     },
     battalions: {
-      kicker: 'Раздел 05 · Боевые части, спецотряд МВД, учебные и исправительные учреждения',
+      kicker: 'Раздел 05 · Боевые батальоны, спецподразделения, корпус и гауптвахта',
       title: '05. Батальоны и спецподразделения',
       shownLabel: (shown, total) => `Показано ${shown} из ${total} подразделений`,
       commanderLabel: 'Командир подразделения:',
-      tasksHeading: 'Основные задачи',
+      primaryTaskLabel: 'Ключевой профиль:',
+      tasksHeading: 'Основные задачи и порядок службы',
       categories: {
-        all: 'Все части (5)',
+        all: 'Все части (6)',
         combat: 'Боевые батальоны',
-        special: 'Спецотряд МВД',
-        training_penal: 'Учебные и исправительные',
+        special: 'Спецподразделения и корпус',
+        training_penal: 'Учебные и гауптвахта',
       },
     },
-    deployment: {
-      kicker: 'Раздел 06 · Хроника операций и фракционных битв в Албании',
-      title: '06. Army Deployment',
-      addBtn: 'Добавить сводку',
-      logKicker: 'Журнал боевых действий · Албанский театр',
-      logHeading: 'Архив прошедших событий и развертываний',
+    battles: {
+      kicker: 'Раздел 06 · Военно-историческая сводка Балканского фронта',
+      title: '06. Ключевые битвы Албании',
+      logKicker: 'Боевая хроника · Балканский театр',
+      logHeading: 'Сводка ключевых сражений НСРА',
       logText:
-        'В этом разделе публикуются официальные сводки о прошедших в Албании фракционных битвах, оборонительных развертываниях и крупных маневрах АНА, Советского контингента и ВМФ.',
-      totalLabel: 'Всего записей',
-      publishedLabel: 'Заполнено',
-      templatesLabel: 'Шаблонов',
-      filterAll: 'Все сводки',
-      filterBattle: 'Фракционная битва',
-      filterDeployment: 'Развертывание',
-      filterExercise: 'Учения и патруль',
-      searchPlaceholder: 'Поиск по сводкам и сектору...',
-      unitsLabel: 'Силы:',
+        'Официальная хроника важнейших оборонительных операций, прорывов и совместных сражений Албанской Народной Армии, Советского Контингента (2-й гв. мсд) и ВМФ.',
+      totalLabel: 'Ключевых битв в сводке',
+      sectorSummaryLabel: 'Театр: Албания / Балканы / Адриатика',
+      filterAll: 'Все битвы',
+      filterDefense: 'Оборона',
+      filterOffensive: 'Наступление и прорыв',
+      filterJoint: 'Совместные операции',
+      searchPlaceholder: 'Поиск по названию битвы или сектору...',
+      unitsLabel: 'Задействованные силы:',
       outcomeLabel: 'Итог:',
-      statusPublished: 'Отчет заполнен',
-      statusTemplate: 'Шаблон сводки',
-      openReportBtn: 'Открыть сводку',
-      emptyText: 'Подходящих сводок не найдено.',
-      showAllBtn: 'Показать все',
+      openReportBtn: 'Читать сводку',
+      closeBtn: 'Закрыть сводку',
+      copyBtn: 'Скопировать сводку',
+      copiedBtn: 'Скопировано',
+      locationLabel: 'Сектор / Направление',
+      forcesLabel: 'Участвовавшие части',
+      resultLabel: 'Результат операции',
+      emptyText: 'Подходящих записей не найдено.',
+      showAllBtn: 'Показать все битвы',
+    },
+    warMap: {
+      kicker: 'Раздел 07 · Стратегические карты европейского ТВД',
+      title: '07. Интерактивная карта фракционных войн',
+      fw2Tab: 'Вторая фракционная война (ФВ-2)',
+      fw3Tab: 'Третья фракционная война (ФВ-3 · Пустая)',
+      zoomIn: 'Приблизить',
+      zoomOut: 'Отдалить',
+      resetView: 'Сброс вида',
+      fullscreen: 'На весь экран',
+      exitFullscreen: 'Выйти',
+      showMarkers: 'Показать метки',
+      hideMarkers: 'Скрыть метки',
+      focusAll: 'Вся Европа',
+      focusBalkans: 'Албания и Балканы',
+      focusCentral: 'Центральный фронт',
+      dragHint: 'Перетаскивайте карту мышью или используйте кнопки масштаба · Нажмите на метку сектора для деталей',
+      legendTitle: 'Обозначения на карте',
+      fw2Subtitle: 'Линия фронтов и контроль блоков по итогам Второй фракционной войны',
+      fw3Subtitle: 'Чистая базовая карта территорий, подготовленная к Третьей фракционной войне',
+      fw3NoticeTitle: 'Готово к Третьей фракционной войне (ФВ-3)',
+      fw3NoticeText:
+        'Эта карта оставлена незакрашенной и предназначена для фиксации границ, наступательных направлений и контроля территорий в грядущей Третьей фракционной войне.',
+      sectorLabel: 'Сектор ТВД',
+      statusLabel: 'Статус направления',
+      forcesLabel: 'Ключевые силы',
+      closeDossier: 'Закрыть',
+      coordsLabel: 'Сектор',
     },
     footer: {
       brandTitle: 'НСРА · Народная Социалистическая Республика Албания',
@@ -387,10 +447,23 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ranks: 'Ranks & CC',
       subfactions: 'Sub-factions',
       battalions: 'Battalions',
-      deployment: 'Army Deployment',
-      lightTheme: 'Light theme',
-      darkTheme: 'Dark theme',
+      battles: 'Key Battles',
+      warMap: 'War Map',
+      settingsBtn: 'Site Settings',
       menuLabel: 'Toggle navigation menu',
+    },
+    settings: {
+      title: 'Site Settings',
+      languageLabel: 'Interface Language',
+      themeLabel: 'Color Theme',
+      themeAuto: 'Auto',
+      themeLight: 'Light',
+      themeDark: 'Dark',
+      styleLabel: 'Visual Style',
+      styleArchive: 'Soviet Archive',
+      styleWindows: 'Windows 95/98',
+      styleModern: 'Modern',
+      closeBtn: 'Close settings',
     },
     hero: {
       title: "People's Socialist Republic of Albania",
@@ -402,12 +475,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       emblemHint: 'Click PSRA coat of arms',
       emblemRevealCaption: 'Hidden portrait · Returning in',
       emblemCountdownUnit: 's',
-      settingsLabel: 'Site Settings',
-      languageLabel: 'Interface Language',
-      themeLabel: 'Theme Appearance',
-      themeAuto: 'Auto',
-      themeLight: 'Light',
-      themeDark: 'Dark',
     },
     about: {
       kicker: 'Section 01 · Overview & Newcomer Guide',
@@ -451,6 +518,9 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'Section 02 · Ground Forces (ANA) & Naval Ranks (VMF ANA)',
       title: '02. Faction Ranks',
       toCommandLink: 'High Command & CC',
+      expandBtn: 'Expand Ranks',
+      collapseBtn: 'Collapse Ranks',
+      collapsedHint: 'ANA Ground (21) and VMF Navy (17) rank tables collapsed',
       armyTab: 'Ground Forces (ANA)',
       navyTab: 'Naval Ranks (VMF)',
       sortAsc: 'Lowest to Highest',
@@ -487,29 +557,17 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'Section 03 · High Leadership, Ministries & Central Committee',
       title: '03. High Command & CC',
       assignedCounter: (assigned, total) => `${assigned} of ${total} offices assigned`,
-      addOffice: 'Add Office',
       holderLabel: 'Callsign / Username',
-      vacantSlot: 'Reserved for assignment',
+      vacantSlot: 'Vacant post',
       rankLabel: 'Status / Office',
       respLabel: 'Responsibilities',
       statusAssigned: 'Assigned',
-      statusVacant: 'Pending',
-      editBtn: 'Edit',
-      fillBtn: 'Assign',
+      statusVacant: 'Vacant',
       ccStamp: 'Supreme Collective Body',
       ccCountLabel: 'CC Members',
       ccTitle: 'Central Committee of PSRA (CC)',
       ccPurpose:
         'Core purpose of the Central Committee: making key faction decisions, setting strategic direction, handling high appointments, and amending the Constitution.',
-      ccPlaceholder: 'Add CC member username...',
-      ccAddBtn: 'Add to CC',
-      ccEmptyTitle: 'Central Committee roster is empty',
-      ccEmptyText: 'Add Central Committee member usernames using the form above.',
-      modalTitle: 'High Command Dossier',
-      saveBtn: 'Save Card',
-      cancelBtn: 'Cancel',
-      resetBtn: 'Reset',
-      deleteBtn: 'Delete',
     },
     subfactions: {
       kicker: 'Section 04 · Main Armed Forces & Sub-factions',
@@ -518,52 +576,84 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       mainUnitHeading: 'Primary Combat Unit of the Faction',
       mainUnitSub: 'Not a sub-faction · Core force of PSRA',
       platformLabel: 'Game Platform',
-      hqLabel: 'Headquarters',
+      hqLabel: 'Headquarters / Base',
       openAnaDossier: 'ANA Dossier',
       subfactionsHeading: 'Official PSRA Sub-factions',
-      subfactionsSub: 'Detailed descriptions will be expanded later',
+      subfactionsSub: 'Allied and naval formations within PSRA',
       openDossier: 'Open Dossier',
       closeDossier: 'Close Dossier',
       tasksHeading: 'Core Missions',
       subordinationLabel: 'Chain of Command',
-      archiveNotePrefix: 'Archive note:',
+      archiveNotePrefix: 'Primary role:',
+      highlightsHeading: 'Notable Facts & Order of Battle',
     },
     battalions: {
-      kicker: 'Section 05 · Combat Battalions, MVD Special Unit, Training & Penal Units',
+      kicker: 'Section 05 · Combat Battalions, Special Units, Support Corps & Guardhouse',
       title: '05. Battalions & Special Units',
       shownLabel: (shown, total) => `Showing ${shown} of ${total} units`,
       commanderLabel: 'Unit Commander:',
-      tasksHeading: 'Primary Duties',
+      primaryTaskLabel: 'Primary Role:',
+      tasksHeading: 'Primary Duties & Enlistment',
       categories: {
-        all: 'All Units (5)',
+        all: 'All Units (6)',
         combat: 'Combat Battalions',
-        special: 'MVD Special Unit',
-        training_penal: 'Training & Penal',
+        special: 'Special & Support Corps',
+        training_penal: 'Training & Guardhouse',
       },
     },
-    deployment: {
-      kicker: 'Section 06 · Chronicle of Operations & Faction Battles in Albania',
-      title: '06. Army Deployment',
-      addBtn: 'Add Report',
-      logKicker: 'Combat Operations Log · Albanian Theater',
-      logHeading: 'Archive of Past Events & Deployments',
+    battles: {
+      kicker: 'Section 06 · Balkan Front Military Chronicle',
+      title: '06. Key Battles of Albania',
+      logKicker: 'Combat Chronicle · Balkan Theater',
+      logHeading: 'Summary of Key PSRA Battles',
       logText:
-        'Official after-action summaries of faction battles, defensive deployments, and joint exercises involving ANA, the Soviet Contingent, and the Navy.',
-      totalLabel: 'Total logs',
-      publishedLabel: 'Published',
-      templatesLabel: 'Templates',
-      filterAll: 'All Reports',
-      filterBattle: 'Faction Battle',
-      filterDeployment: 'Deployment',
-      filterExercise: 'Exercise / Patrol',
-      searchPlaceholder: 'Search reports or sector...',
+        'Official operational record of decisive defensive actions, breakthroughs, and joint engagements involving ANA, the Soviet Contingent (2nd Guards Taman Division), and the Navy.',
+      totalLabel: 'Key battles logged',
+      sectorSummaryLabel: 'Theater: Albania / Balkans / Adriatic',
+      filterAll: 'All Battles',
+      filterDefense: 'Defense',
+      filterOffensive: 'Offensive & Push',
+      filterJoint: 'Joint Operations',
+      searchPlaceholder: 'Search battle or sector...',
       unitsLabel: 'Forces:',
       outcomeLabel: 'Outcome:',
-      statusPublished: 'Report Logged',
-      statusTemplate: 'Template',
-      openReportBtn: 'Open Report',
-      emptyText: 'No matching deployment reports found.',
-      showAllBtn: 'Show all',
+      openReportBtn: 'Read Summary',
+      closeBtn: 'Close',
+      copyBtn: 'Copy Summary',
+      copiedBtn: 'Copied',
+      locationLabel: 'Sector / Axis',
+      forcesLabel: 'Participating Units',
+      resultLabel: 'Operational Result',
+      emptyText: 'No matching battles found.',
+      showAllBtn: 'Show all battles',
+    },
+    warMap: {
+      kicker: 'Section 07 · Strategic Theater Maps',
+      title: '07. Interactive Faction War Map',
+      fw2Tab: 'Second Faction War (FW-2)',
+      fw3Tab: 'Third Faction War (FW-3 · Blank)',
+      zoomIn: 'Zoom In',
+      zoomOut: 'Zoom Out',
+      resetView: 'Reset View',
+      fullscreen: 'Fullscreen',
+      exitFullscreen: 'Exit',
+      showMarkers: 'Show Pins',
+      hideMarkers: 'Hide Pins',
+      focusAll: 'All Europe',
+      focusBalkans: 'Albania & Balkans',
+      focusCentral: 'Central Front',
+      dragHint: 'Drag map to pan or use zoom buttons · Click sector pins for tactical intel',
+      legendTitle: 'Map Legend',
+      fw2Subtitle: 'Frontlines and faction bloc control during the Second Faction War',
+      fw3Subtitle: 'Unclaimed base strategic map prepared for the Third Faction War',
+      fw3NoticeTitle: 'Ready for the Third Faction War (FW-3)',
+      fw3NoticeText:
+        'This base map is intentionally kept blank to track future borders, frontlines, and territorial shifts once the Third Faction War begins.',
+      sectorLabel: 'Theater Sector',
+      statusLabel: 'Sector Status',
+      forcesLabel: 'Key Forces',
+      closeDossier: 'Close',
+      coordsLabel: 'Sector',
     },
     footer: {
       brandTitle: "PSRA · People's Socialist Republic of Albania",
@@ -594,10 +684,23 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ranks: 'Звання та ЦК',
       subfactions: 'Саб-фракції',
       battalions: 'Батальйони',
-      deployment: 'Army Deployment',
-      lightTheme: 'Світла тема',
-      darkTheme: 'Темна тема',
+      battles: 'Ключові битви',
+      warMap: 'Карта війн',
+      settingsBtn: 'Налаштування сайту',
       menuLabel: 'Відкрити меню розділів',
+    },
+    settings: {
+      title: 'Налаштування сайту',
+      languageLabel: 'Мова інтерфейсу',
+      themeLabel: 'Оформлення теми',
+      themeAuto: 'Авто',
+      themeLight: 'Світла',
+      themeDark: 'Темна',
+      styleLabel: 'Стиль інтерфейсу',
+      styleArchive: 'Архів СРСР',
+      styleWindows: 'Windows 95/98',
+      styleModern: 'Сучасний',
+      closeBtn: 'Закрити налаштування',
     },
     hero: {
       title: 'Народна Соціалістична Республіка Албанія',
@@ -609,12 +712,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       emblemHint: 'Натисніть на герб НСРА',
       emblemRevealCaption: 'Секретний знімок · Повернення через',
       emblemCountdownUnit: 'с',
-      settingsLabel: 'Налаштування сайту',
-      languageLabel: 'Мова інтерфейсу',
-      themeLabel: 'Оформлення теми',
-      themeAuto: 'Авто',
-      themeLight: 'Світла',
-      themeDark: 'Темна',
     },
     about: {
       kicker: 'Розділ 01 · Інформація та гід для новачків',
@@ -658,6 +755,9 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'Розділ 02 · Сухопутні сили АНА та Звання Флоту (ВМФ АНА)',
       title: '02. Звання фракції',
       toCommandLink: 'До вищих чинів і ЦК',
+      expandBtn: 'Розгорнути звання',
+      collapseBtn: 'Згорнути звання',
+      collapsedHint: 'Списки звань АНА (21) та ВМФ АНА (17) згорнуті для компактності',
       armyTab: 'Сухопутні сили (АНА)',
       navyTab: 'Звання Флоту (ВМФ АНА)',
       sortAsc: 'Від нижчих до вищих',
@@ -694,29 +794,17 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'Розділ 03 · Вище керівництво, міністерства та Центральний комітет',
       title: '03. Вищі чини та ЦК',
       assignedCounter: (assigned, total) => `Призначено ${assigned} із ${total} посад`,
-      addOffice: 'Додати посаду',
       holderLabel: 'Позивний / Нік',
-      vacantSlot: 'Зарезервовано під заповнення',
+      vacantSlot: 'Вакантна посада',
       rankLabel: 'Статус / Посада',
       respLabel: 'Повноваження',
       statusAssigned: 'Призначено',
-      statusVacant: 'Очікує даних',
-      editBtn: 'Змінити',
-      fillBtn: 'Заповнити',
+      statusVacant: 'Вакантно',
       ccStamp: 'Вищий колегіальний орган',
       ccCountLabel: 'Членів ЦК',
       ccTitle: 'Центральний комітет НСРА (ЦК)',
       ccPurpose:
         'Основне призначення ЦК: ухвалення рішень для фракції, визначення стратегічного курсу, кадрових призначень і поправок до Конституції.',
-      ccPlaceholder: 'Нік / позивний члена ЦК...',
-      ccAddBtn: 'Додати до ЦК',
-      ccEmptyTitle: 'Список членів ЦК порожній',
-      ccEmptyText: 'Додайте ніки членів Центрального комітету через форму вище.',
-      modalTitle: 'Картка вищого чину',
-      saveBtn: 'Зберегти картку',
-      cancelBtn: 'Скасувати',
-      resetBtn: 'Скинути',
-      deleteBtn: 'Видалити',
     },
     subfactions: {
       kicker: 'Розділ 04 · Основна армія та придані саб-фракції',
@@ -725,52 +813,84 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       mainUnitHeading: 'Основна бойова одиниця фракції',
       mainUnitSub: 'Не є саб-фракцією · Базовий склад НСРА',
       platformLabel: 'Ігровий майданчик',
-      hqLabel: 'Штаб',
+      hqLabel: 'Штаб / Дислокація',
       openAnaDossier: 'Досьє АНА',
       subfactionsHeading: 'Офіційні саб-фракції НСРА',
-      subfactionsSub: 'Детальні описи будуть доповнені пізніше',
+      subfactionsSub: 'Союзні та флотські формування у складі НСРА',
       openDossier: 'Відкрити досьє',
       closeDossier: 'Закрити досьє',
       tasksHeading: 'Основні завдання',
       subordinationLabel: 'Лінія підпорядкування',
-      archiveNotePrefix: 'Позначка архіву:',
+      archiveNotePrefix: 'Основне завдання:',
+      highlightsHeading: 'Особливості та бойовий склад',
     },
     battalions: {
-      kicker: 'Розділ 05 · Бойові частини, спецзагін МВС, навчальні та виправні установи',
+      kicker: 'Розділ 05 · Бойові батальйони, спецпідрозділи, корпус та гауптвахта',
       title: '05. Батальйони та спецпідрозділи',
       shownLabel: (shown, total) => `Показано ${shown} із ${total} підрозділів`,
       commanderLabel: 'Командир підрозділу:',
-      tasksHeading: 'Основні завдання',
+      primaryTaskLabel: 'Ключовий профіль:',
+      tasksHeading: 'Основні завдання та порядок служби',
       categories: {
-        all: 'Усі частини (5)',
+        all: 'Усі частини (6)',
         combat: 'Бойові батальйони',
-        special: 'Спецзагін МВС',
-        training_penal: 'Навчальні та виправні',
+        special: 'Спецпідрозділи та корпус',
+        training_penal: 'Навчальні та гауптвахта',
       },
     },
-    deployment: {
-      kicker: 'Розділ 06 · Хроніка операцій та фракційних битв в Албанії',
-      title: '06. Army Deployment',
-      addBtn: 'Додати зведення',
-      logKicker: 'Журнал бойових дій · Албанський театр',
-      logHeading: 'Архів минулих подій і розгортань',
+    battles: {
+      kicker: 'Розділ 06 · Військово-історичне зведення Балканського фронту',
+      title: '06. Ключові битви Албанії',
+      logKicker: 'Бойова хроніка · Балканський театр',
+      logHeading: 'Зведення ключових битв НСРА',
       logText:
-        'У цьому розділі публікуються офіційні зведення про минулі в Албанії фракційні битви, оборонні розгортання та спільні маневри АНА, Радянського контингенту і ВМФ.',
-      totalLabel: 'Усього записів',
-      publishedLabel: 'Заповнено',
-      templatesLabel: 'Шаблонів',
-      filterAll: 'Усі зведення',
-      filterBattle: 'Фракційна битва',
-      filterDeployment: 'Розгортання',
-      filterExercise: 'Навчання та патруль',
-      searchPlaceholder: 'Пошук за зведеннями та сектором...',
-      unitsLabel: 'Сили:',
+        'Офіційна хроніка найважливіших оборонних операцій, проривів і спільних битв Албанської Народної Армії, Радянського Контингенту (2-ї гв. мсд) та ВМФ.',
+      totalLabel: 'Ключових битв у зведенні',
+      sectorSummaryLabel: 'Театр: Албанія / Балкани / Адріатика',
+      filterAll: 'Усі битви',
+      filterDefense: 'Оборона',
+      filterOffensive: 'Наступ і прорив',
+      filterJoint: 'Спільні операції',
+      searchPlaceholder: 'Пошук за назвою битви або сектором...',
+      unitsLabel: 'Задіяні сили:',
       outcomeLabel: 'Підсумок:',
-      statusPublished: 'Звіт заповнено',
-      statusTemplate: 'Шаблон зведення',
-      openReportBtn: 'Відкрити зведення',
-      emptyText: 'Відповідних зведень не знайдено.',
-      showAllBtn: 'Показати всі',
+      openReportBtn: 'Читати зведення',
+      closeBtn: 'Закрити зведення',
+      copyBtn: 'Скопіювати зведення',
+      copiedBtn: 'Скопійовано',
+      locationLabel: 'Сектор / Напрямок',
+      forcesLabel: 'Задіяні частини',
+      resultLabel: 'Результат операції',
+      emptyText: 'Відповідних записів не знайдено.',
+      showAllBtn: 'Показати всі битви',
+    },
+    warMap: {
+      kicker: 'Розділ 07 · Стратегічні карти європейського ТВД',
+      title: '07. Інтерактивна карта фракційних війн',
+      fw2Tab: 'Друга фракційна війна (ФВ-2)',
+      fw3Tab: 'Третя фракційна війна (ФВ-3 · Порожня)',
+      zoomIn: 'Наблизити',
+      zoomOut: 'Віддалити',
+      resetView: 'Скинути вигляд',
+      fullscreen: 'На весь екран',
+      exitFullscreen: 'Вийти',
+      showMarkers: 'Показати мітки',
+      hideMarkers: 'Сховати мітки',
+      focusAll: 'Уся Європа',
+      focusBalkans: 'Албанія та Балкани',
+      focusCentral: 'Центральний фронт',
+      dragHint: 'Перетягуйте карту мишею або використовуйте кнопки масштабу · Натисніть на мітку сектору',
+      legendTitle: 'Позначення на карті',
+      fw2Subtitle: 'Лінія фронтів і контроль блоків за підсумками Другої фракційної війни',
+      fw3Subtitle: 'Чиста базова карта територій, підготовлена до Третьої фракційної війни',
+      fw3NoticeTitle: 'Готово до Третьої фракційної війни (ФВ-3)',
+      fw3NoticeText:
+        'Ця карта залишена незафарбованою та призначена для фіксації кордонів, напрямків наступів і контролю територій у майбутній Третій фракційній війні.',
+      sectorLabel: 'Сектор ТВД',
+      statusLabel: 'Статус напрямку',
+      forcesLabel: 'Ключові сили',
+      closeDossier: 'Закрити',
+      coordsLabel: 'Сектор',
     },
     footer: {
       brandTitle: 'НСРА · Народна Соціалістична Республіка Албанія',

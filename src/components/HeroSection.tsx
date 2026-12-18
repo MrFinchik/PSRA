@@ -1,29 +1,17 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, ExternalLink, Globe, Monitor, Moon, Sun } from 'lucide-react';
-import emblemSecretFaceImg from '../assets/images/emblem_secret_face.png';
+import { BookOpen, ExternalLink } from 'lucide-react';
+import emblemSecretPortraitImg from '../assets/images/emblem_secret_portrait.png';
 import { OFFICIAL_LINKS } from '../data/constitutionData';
 import { HERO_MEDIA } from '../data/factionData';
-import type { Language, Translations } from '../data/i18n';
-import type { ThemeMode } from './Header';
+import type { Translations } from '../data/i18n';
 import { ArchivalImage, NsraEmblem } from './ArchivalGraphics';
 
 interface HeroSectionProps {
-  language: Language;
-  onChangeLanguage: (lang: Language) => void;
-  themeMode: ThemeMode;
-  onChangeThemeMode: (mode: ThemeMode) => void;
   onOpenConstitution: () => void;
   t: Translations['hero'];
 }
 
-export function HeroSection({
-  language,
-  onChangeLanguage,
-  themeMode,
-  onChangeThemeMode,
-  onOpenConstitution,
-  t,
-}: HeroSectionProps) {
+export function HeroSection({ onOpenConstitution, t }: HeroSectionProps) {
   const [revealSecondsLeft, setRevealSecondsLeft] = useState(0);
 
   useEffect(() => {
@@ -43,35 +31,57 @@ export function HeroSection({
   return (
     <section id="top" className="pt-8 pb-14 lg:pt-12 lg:pb-18 border-b border-[var(--hairline)]">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
-        {/* Large Centered Coat of Arms of PSRA at Top */}
-        <div className="flex flex-col items-center justify-center mb-10 lg:mb-12">
+        {/* Large Centered Coat of Arms of PSRA — Fixed-height wrapper prevents ANY page jump */}
+        <div className="flex flex-col items-center justify-center mb-8 lg:mb-10">
           <button
             type="button"
             onClick={handleEmblemClick}
             title={t.emblemHint}
             aria-label={t.emblemHint}
-            className="group relative w-40 h-40 sm:w-48 sm:h-48 rounded-full flex items-center justify-center transition-transform duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--stamp)]"
+            className="no-win-bevel group relative w-40 h-40 sm:w-48 sm:h-48 rounded-full flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--stamp)]"
           >
-            {isRevealed ? (
-              <div className="w-full h-full rounded-full overflow-hidden border-2 border-[var(--stamp)] shadow-md">
+            {/* Coat of Arms layer — smooth crossfade */}
+            <div
+              className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out ${
+                isRevealed
+                  ? 'opacity-0 scale-90 pointer-events-none'
+                  : 'opacity-100 scale-100 group-hover:scale-105'
+              }`}
+            >
+              <NsraEmblem className="w-full h-full drop-shadow-xs" />
+            </div>
+
+            {/* Secret circular portrait layer — zoomed-out head & shoulders centered inside fixed ring */}
+            <div
+              className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out ${
+                isRevealed
+                  ? 'opacity-100 scale-100'
+                  : 'opacity-0 scale-90 pointer-events-none'
+              }`}
+            >
+              <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-[var(--stamp)] bg-[var(--surface)] shadow-md">
                 <img
-                  src={emblemSecretFaceImg}
+                  src={emblemSecretPortraitImg}
                   alt="Секретный портрет НСРА"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center scale-108"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
-            ) : (
-              <NsraEmblem className="w-full h-full drop-shadow-xs group-hover:scale-105 transition-transform duration-200" />
-            )}
+            </div>
           </button>
 
-          {isRevealed && (
-            <div className="mt-3 text-xs font-mono text-[var(--stamp)] tabular-nums">
-              {t.emblemRevealCaption} {revealSecondsLeft}
+          {/* Reserved fixed-height caption bar so layout NEVER shifts vertically */}
+          <div className="h-6 mt-2 flex items-center justify-center">
+            <span
+              className={`text-xs font-mono text-[var(--stamp)] tabular-nums transition-opacity duration-300 ${
+                isRevealed ? 'opacity-100' : 'opacity-0 select-none pointer-events-none'
+              }`}
+              aria-live="polite"
+            >
+              {t.emblemRevealCaption} {revealSecondsLeft || 5}
               {t.emblemCountdownUnit}
-            </div>
-          )}
+            </span>
+          </div>
         </div>
 
         {/* Two-column stretched cover */}
@@ -102,7 +112,7 @@ export function HeroSection({
                 href={OFFICIAL_LINKS.nsraDiscord}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-sm font-mono border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
+                className="win-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 text-sm font-mono border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
               >
                 <span>{t.discordBtn}</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -120,93 +130,6 @@ export function HeroSection({
               className="h-full"
               vignette
             />
-          </div>
-        </div>
-
-        {/* Site Settings Strip below photo: Language (RU / ENG / UA) & Theme (Auto / Light / Dark) */}
-        <div className="mt-10 border-t border-b border-[var(--hairline)] py-4 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)]">
-            {t.settingsLabel}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-6">
-            {/* Language Switcher: RU / ENG / UA */}
-            <div className="flex items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--ink-muted)] whitespace-nowrap">
-                <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>{t.languageLabel}:</span>
-              </span>
-
-              <div
-                role="group"
-                aria-label={t.languageLabel}
-                className="inline-flex items-center border border-[var(--hairline-strong)] bg-[var(--surface)] p-0.5"
-              >
-                {(
-                  [
-                    { id: 'ru', label: 'RU' },
-                    { id: 'en', label: 'ENG' },
-                    { id: 'ua', label: 'UA' },
-                  ] as const
-                ).map(({ id, label }) => {
-                  const active = language === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => onChangeLanguage(id)}
-                      aria-pressed={active}
-                      className={`min-h-[34px] px-3 py-1 text-xs font-mono transition-colors duration-150 whitespace-nowrap cursor-pointer ${
-                        active
-                          ? 'bg-[var(--ink)] text-[var(--canvas)]'
-                          : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Theme Switcher: Auto / Light / Dark */}
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-[var(--ink-muted)] whitespace-nowrap">
-                {t.themeLabel}:
-              </span>
-
-              <div
-                role="group"
-                aria-label={t.themeLabel}
-                className="inline-flex items-center border border-[var(--hairline-strong)] bg-[var(--surface)] p-0.5"
-              >
-                {(
-                  [
-                    { id: 'system', label: t.themeAuto, Icon: Monitor },
-                    { id: 'light', label: t.themeLight, Icon: Sun },
-                    { id: 'dark', label: t.themeDark, Icon: Moon },
-                  ] as const
-                ).map(({ id, label, Icon }) => {
-                  const active = themeMode === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => onChangeThemeMode(id)}
-                      aria-pressed={active}
-                      className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 text-xs font-mono transition-colors duration-150 whitespace-nowrap cursor-pointer ${
-                        active
-                          ? 'bg-[var(--ink)] text-[var(--canvas)]'
-                          : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>{label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
           </div>
         </div>
       </div>

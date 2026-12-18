@@ -70,13 +70,13 @@ export function BattalionsSection({ t }: BattalionsSectionProps) {
         {/* Battalion Archival Dossier Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {filtered.map((unit) => {
-            const isSpecial = unit.category === 'special';
+            const isHighlighted = unit.category === 'special';
             return (
               <article
                 key={unit.id}
                 className={`border bg-[var(--surface)] p-6 flex flex-col justify-between transition-colors duration-150 ${
-                  isSpecial
-                    ? 'border-[var(--stamp)] md:col-span-2'
+                  isHighlighted
+                    ? 'border-[var(--stamp)]'
                     : 'border-[var(--hairline)] hover:border-[var(--hairline-strong)]'
                 }`}
               >
@@ -85,12 +85,12 @@ export function BattalionsSection({ t }: BattalionsSectionProps) {
                     <span className="tabular-nums">
                       {unit.code} · {unit.numberLabel}
                     </span>
-                    <span className={isSpecial ? 'text-[var(--stamp)]' : ''}>
+                    <span className={isHighlighted ? 'text-[var(--stamp)]' : ''}>
                       {unit.categoryLabel}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-baseline justify-between gap-3 mb-2">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
                     <h3 className="font-display text-2xl font-semibold text-[var(--ink)] leading-snug">
                       {unit.name}{' '}
                       {unit.codename && (
@@ -99,12 +99,18 @@ export function BattalionsSection({ t }: BattalionsSectionProps) {
                     </h3>
                   </div>
 
-                  {unit.commander && (
-                    <div className="mb-4 text-xs font-mono text-[var(--ink)] border-t border-b border-[var(--hairline)] py-2.5">
-                      <span className="text-[var(--ink-muted)]">{t.commanderLabel} </span>
-                      <span className="font-semibold text-[var(--stamp)]">{unit.commander}</span>
+                  <div className="mb-4 text-xs font-mono text-[var(--ink)] border-t border-b border-[var(--hairline)] py-2.5 space-y-1.5">
+                    <div>
+                      <span className="text-[var(--ink-muted)]">{t.primaryTaskLabel} </span>
+                      <span className="font-semibold text-[var(--stamp)]">{unit.primaryRole}</span>
                     </div>
-                  )}
+                    {unit.commander && (
+                      <div>
+                        <span className="text-[var(--ink-muted)]">{t.commanderLabel} </span>
+                        <span className="font-semibold text-[var(--ink)]">{unit.commander}</span>
+                      </div>
+                    )}
+                  </div>
 
                   <p className="font-serif text-[15px] leading-[1.76] text-[var(--ink)] mb-5">
                     {unit.summary}

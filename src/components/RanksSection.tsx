@@ -1,5 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Anchor, ArrowDownRight, ArrowUpDown, Search, Shield } from 'lucide-react';
+import {
+  Anchor,
+  ArrowDownRight,
+  ArrowUpDown,
+  ChevronDown,
+  ChevronUp,
+  Search,
+  Shield,
+} from 'lucide-react';
 import {
   FACTION_RANKS,
   NAVAL_RANKS,
@@ -35,6 +43,7 @@ interface RanksSectionProps {
 }
 
 export function RanksSection({ t }: RanksSectionProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
   const [branchTab, setBranchTab] = useState<RankBranchTab>('army');
   const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
   const [activeCategory, setActiveCategory] = useState<RankCategory>('all');
@@ -75,8 +84,8 @@ export function RanksSection({ t }: RanksSectionProps) {
   return (
     <section id="ranks" className="py-16 lg:py-24 border-b border-[var(--hairline)]">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
-        {/* Section header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[var(--hairline)]">
+        {/* Section header with collapse/expand toggle */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-[var(--hairline)]">
           <div>
             <div className="text-xs font-mono text-[var(--ink-muted)] mb-2">{t.kicker}</div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)] tracking-tight">
@@ -84,14 +93,77 @@ export function RanksSection({ t }: RanksSectionProps) {
             </h2>
           </div>
 
-          <a
-            href="#command"
-            className="inline-flex items-center gap-1 text-xs font-mono text-[var(--stamp)] hover:underline whitespace-nowrap"
-          >
-            <span>{t.toCommandLink}</span>
-            <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setIsExpanded((prev) => !prev)}
+              aria-expanded={isExpanded}
+              className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-mono bg-[var(--stamp)] text-[#F7F4EC] hover:bg-[var(--stamp-hover)] transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stamp)]"
+            >
+              <span>{isExpanded ? t.collapseBtn : t.expandBtn}</span>
+              {isExpanded ? (
+                <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+              )}
+            </button>
+
+            <a
+              href="#command"
+              className="inline-flex items-center gap-1 text-xs font-mono text-[var(--stamp)] hover:underline whitespace-nowrap"
+            >
+              <span>{t.toCommandLink}</span>
+              <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
+
+        {/* Collapsed compact summary bar */}
+        {!isExpanded ? (
+          <div className="win-panel border border-[var(--hairline-strong)] bg-[var(--surface)] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="font-mono text-xs sm:text-sm text-[var(--ink)] mb-1">
+                {t.collapsedHint}
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-[var(--ink-muted)] tabular-nums">
+                <span>
+                  {t.armyTab}: {FACTION_RANKS.length}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {t.navyTab}: {NAVAL_RANKS.length}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setBranchTab('army');
+                  setIsExpanded(true);
+                }}
+                className="inline-flex items-center gap-2 min-h-[38px] px-3.5 py-1.5 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--canvas)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Shield className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t.armyTab}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setBranchTab('navy');
+                  setIsExpanded(true);
+                }}
+                className="inline-flex items-center gap-2 min-h-[38px] px-3.5 py-1.5 text-xs font-mono border border-[var(--hairline-strong)] bg-[var(--canvas)] text-[var(--ink)] hover:border-[var(--stamp)] hover:text-[var(--stamp)] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Anchor className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t.navyTab}</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div>
 
         {/* Branch Switch + Sort Direction Toggle */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
@@ -325,6 +397,8 @@ export function RanksSection({ t }: RanksSectionProps) {
                 ))}
               </div>
             )}
+          </div>
+        )}
           </div>
         )}
       </div>

@@ -37,8 +37,11 @@ export function Footer({ onOpenConstitution, t, navT }: FooterProps) {
             <a href="#battalions" className="hover:text-[var(--ink)] transition-colors">
               {navT.battalions}
             </a>
-            <a href="#deployment" className="hover:text-[var(--ink)] transition-colors">
-              {navT.deployment}
+            <a href="#battles" className="hover:text-[var(--ink)] transition-colors">
+              {navT.battles}
+            </a>
+            <a href="#war-map" className="hover:text-[var(--ink)] transition-colors">
+              {navT.warMap}
             </a>
             <a
               href="#top"

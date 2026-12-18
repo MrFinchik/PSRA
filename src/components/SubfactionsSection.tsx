@@ -163,6 +163,11 @@ export function SubfactionsSection({ t }: SubfactionsSectionProps) {
                     <div className="text-xs font-mono text-[var(--ink-muted)] mt-1">
                       {item.albanianName}
                     </div>
+                    {item.motto && (
+                      <div className="mt-2 font-serif italic text-sm font-semibold text-[var(--stamp)]">
+                        {item.motto}
+                      </div>
+                    )}
                   </div>
 
                   <p className="font-mono text-xs sm:text-[13.5px] leading-[1.7] text-[var(--ink-muted)] mb-5">
@@ -260,9 +265,31 @@ export function SubfactionsSection({ t }: SubfactionsSectionProps) {
               className="mb-6"
             />
 
-            <p className="font-serif text-[16px] leading-[1.8] text-[var(--ink)] mb-6">
+            {activeDossier.motto && (
+              <blockquote className="mb-5 py-3 px-4 border-l-2 border-[var(--stamp)] bg-[var(--surface)] font-serif italic text-lg font-semibold text-[var(--ink)]">
+                {activeDossier.motto}
+              </blockquote>
+            )}
+
+            <p className="font-serif text-[15.5px] leading-[1.82] text-[var(--ink)] whitespace-pre-line mb-6">
               {activeDossier.description}
             </p>
+
+            {activeDossier.highlights && activeDossier.highlights.length > 0 && (
+              <div className="py-5 border-t border-[var(--hairline)]">
+                <div className="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-3">
+                  {t.highlightsHeading}
+                </div>
+                <ul className="space-y-2.5 font-mono text-xs sm:text-[13px] leading-relaxed text-[var(--ink)]">
+                  {activeDossier.highlights.map((note) => (
+                    <li key={note} className="flex items-start gap-2.5">
+                      <span className="text-[var(--stamp)] shrink-0">▪</span>
+                      <span>{note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="py-5 border-t border-[var(--hairline)]">
               <div className="text-xs font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-3">
